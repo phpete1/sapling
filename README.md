@@ -1,6 +1,4 @@
-<p align="center">
-    <img src="docs/logo.png" alt="Sapling" width="160">
-</p>
+<h1 align="center">🌱</h1>
 
 <h1 align="center">Sapling</h1>
 
@@ -10,7 +8,7 @@
 </p>
 
 <p align="center">
-    <a href="https://github.com/phpete/sapling/actions"><img src="https://github.com/phpete/sapling/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+    <a href="https://github.com/phpete1/sapling/actions"><img src="https://github.com/phpete1/sapling/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
     <img src="https://img.shields.io/badge/PHP-8.5-777BB4" alt="PHP 8.5">
     <img src="https://img.shields.io/badge/Laravel-13-FF2D20" alt="Laravel 13">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT">

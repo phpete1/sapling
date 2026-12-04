@@ -1,0 +1,32 @@
+{
+    "preset": "laravel",
+    "rules": {
+        "declare_strict_types": true,
+        "final_class": true,
+        "strict_comparison": true,
+        "date_time_immutable": true,
+        "global_namespace_import": {
+            "import_classes": true,
+            "import_constants": true,
+            "import_functions": true
+        },
+        "mb_str_functions": true,
+        "ordered_class_elements": true,
+        "protected_to_private": true,
+        "no_useless_else": true,
+        "no_superfluous_elseif": true,
+        "self_accessor": true,
+        "fully_qualified_strict_types": true,
+        "modernize_types_casting": true,
+        "new_with_parentheses": true,
+        "ordered_interfaces": true,
+        "ordered_traits": true,
+        "array_push": true,
+        "no_multiple_statements_per_line": true,
+        "self_static_accessor": true,
+        "lowercase_keywords": true,
+        "lowercase_static_reference": true,
+        "visibility_required": true,
+        "backtick_to_shell_exec": true
+    }
+}

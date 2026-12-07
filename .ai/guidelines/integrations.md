@@ -1,0 +1,91 @@
+## Integrations
+
+An integration is a class that calls one endpoint of an external API.
+
+### Structure and naming
+
+- Location: `app/Integrations/{Service}/`, for example `app/Integrations/Esv/`. The service is the resource, as with actions and queries.
+- In a modular app, each API integration is its own module, named after the service, for example `app/Modules/Esv/Integrations/` in the `Modules\Esv\Integrations` namespace. It's never part of the module that uses it. Other modules import its integration classes directly.
+- One class per endpoint.
+- Naming: verb, then service, then resource, then `Integration`, for example `FetchEsvPassageIntegration`. The class name matches the file name.
+- One public method, `handle()`.
+
+### Base class
+
+- Each service has one abstract base class, named after the service, then `Integration`, for example `EsvIntegration`. It sits next to the endpoint classes.
+- The base class sets up the HTTP client in a protected `client()` method: base URL, API key, timeout and retries.
+- Concrete integration classes are `final` and extend their service's base class.
+- The abstract base class is the only exception to the strict arch preset (no abstract classes, no protected methods).
+
+```php
+abstract class EsvIntegration
+{
+    protected function client(): PendingRequest
+    {
+        return Http::baseUrl(config()->string('esv.url'))
+            ->withToken(config()->string('esv.key'), 'Token')
+            ->timeout(config()->integer('esv.timeout'))
+            ->retry(config()->integer('esv.retries'));
+    }
+}
+```
+
+### Config
+
+- Each service has its own config file, named after it, for example `config/esv.php`. Never use `config/services.php`.
+- Keys and URLs come from `.env`. Add them to `.env.example` too, without real values.
+- Timeout and retries are set in the service's config file, not in `.env`. The base class reads them from there.
+
+```php
+return [
+    'url' => env('ESV_URL'),
+    'key' => env('ESV_KEY'),
+    'timeout' => 10,
+    'retries' => 3,
+];
+```
+
+### Behaviour
+
+- Return the raw response data, for example `->json()`. No DTOs.
+- Call `->throw()` on the response, so an HTTP failure raises Laravel's `RequestException`.
+- Leave everything else, such as empty results or custom exceptions, to the developer. Don't add handling for it unless asked.
+
+```php
+final class FetchEsvPassageIntegration extends EsvIntegration
+{
+    /**
+     * @return array<array-key, mixed>
+     */
+    public function handle(string $reference): array
+    {
+        /** @var array<array-key, mixed> */
+        return $this->client()
+            ->get('passage/text/', ['q' => $reference])
+            ->throw()
+            ->json();
+    }
+}
+```
+
+### Using the Http facade
+
+- Only integration classes may use the `Http` facade. Everything else calls an integration. An arch test enforces this.
+
+### Testing
+
+- `Http::preventStrayRequests()` is on for every test in `tests/Pest.php`, so no test can reach a real API. Never turn it off.
+- Test each integration with `Http::fake()`. Set the config values the base class reads in the test, and check both the returned data and the request that was sent.
+- Cover the failure path: fake an error status and expect `RequestException`.
+
+```php
+it('returns the raw response data', function (): void {
+    config(['esv.url' => 'https://api.esv.org/v3', 'esv.key' => 'secret']);
+    Http::fake(['api.esv.org/*' => Http::response(['passages' => ['For God so loved']])]);
+
+    expect(resolve(FetchEsvPassageIntegration::class)->handle('John 3:16'))
+        ->toBe(['passages' => ['For God so loved']]);
+
+    Http::assertSent(fn (Request $request): bool => $request->hasHeader('Authorization', 'Token secret'));
+});
+```

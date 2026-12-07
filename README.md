@@ -76,7 +76,7 @@ app/
 ├── Models/
 ├── Modules/                 # Bigger features, mirroring app/
 ├── Queries/{Resource}/      # Read-only, e.g. ActiveUsersQuery
-├── Rules/                   # Single validation checks, e.g. PostSlugExists
+├── Rules/                   # Single validation checks, e.g. PostSlugExistsRule
 └── Rulesets/{Resource}/     # Reusable validation rules, e.g. CreatePostRuleset
 ```
 

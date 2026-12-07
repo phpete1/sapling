@@ -7,6 +7,7 @@ These are default conventions for this project. Follow them unless the user says
 - Every class lives in a folder for its resource inside its type folder, even when it's the only file there:
   - `app/Actions/User/CreateUserAction.php`
   - `app/Queries/User/ActiveUsersQuery.php`
+  - `app/Rulesets/User/CreateUserRuleset.php`
   - `app/Http/Controllers/User/UserController.php`
   - `app/Http/Requests/User/StoreUserRequest.php`
 - Exception for modules: the module is already the resource, so there's no extra resource folder inside it. Use `app/Modules/User/Http/Controllers/UserController.php`, not `.../Controllers/User/UserController.php`.

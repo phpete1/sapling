@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPublicMethodParameterRector;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -20,4 +21,12 @@ return RectorConfig::configure()
         typeDeclarations: true,
         privatization: true,
     )->
-    withSkip(['*/tests/*']);
+    withSkip([
+        '*/tests/*',
+        // Every controller method takes its own form request, which validates
+        // and authorises just by being resolved, even if the body never reads it.
+        RemoveUnusedPublicMethodParameterRector::class => [
+            __DIR__.'/app/Http/Controllers/*',
+            __DIR__.'/app/Modules/*/Http/Controllers/*',
+        ],
+    ]);

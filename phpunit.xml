@@ -16,6 +16,10 @@
         <include>
             <directory>app</directory>
         </include>
+        <!-- Blade templates run as compiled copies in storage/, so coverage can never reach the originals. -->
+        <exclude>
+            <directory suffix=".blade.php">app</directory>
+        </exclude>
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>

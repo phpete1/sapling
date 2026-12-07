@@ -1,0 +1,33 @@
+/* index.blade.php: the list of saved verses. */
+
+.verse-list {
+    @apply mt-6 space-y-4;
+}
+
+.verse-card {
+    @apply block rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-emerald-300 hover:shadow-md sm:p-6;
+}
+
+.verse-card__reference {
+    @apply text-sm font-semibold tracking-wide text-emerald-800 uppercase;
+}
+
+.verse-card__text {
+    @apply mt-2 font-serif text-lg leading-relaxed text-stone-800;
+}
+
+.verse-card__missing {
+    @apply mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900;
+}
+
+.empty-state {
+    @apply mt-6 rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-12 text-center;
+}
+
+.empty-state__title {
+    @apply text-lg font-medium text-stone-900;
+}
+
+.empty-state__body {
+    @apply mt-1 mb-6 text-stone-600;
+}

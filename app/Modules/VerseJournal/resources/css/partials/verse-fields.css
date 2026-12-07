@@ -1,0 +1,29 @@
+/*
+ * partials/verse-fields.blade.php: book, chapter and verse inputs plus
+ * validation errors. Chapter and verse sit side by side even on phones.
+ * Inputs use text-base so iOS doesn't zoom in on focus.
+ */
+
+.form-errors {
+    @apply rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800;
+}
+
+.form-errors__list {
+    @apply list-disc space-y-1 pl-5;
+}
+
+.field {
+    @apply block;
+}
+
+.field__label {
+    @apply mb-1.5 block text-sm font-medium text-stone-700;
+}
+
+.field__control {
+    @apply block w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-stone-900 shadow-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 focus:outline-none;
+}
+
+.field-row {
+    @apply grid grid-cols-2 gap-4;
+}

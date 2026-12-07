@@ -1,0 +1,52 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Http;
+use Modules\VerseJournal\Enums\Book;
+use Modules\VerseJournal\Models\Verse;
+
+beforeEach(function (): void {
+    config(['esv.url' => 'https://api.esv.org/v3', 'esv.key' => 'secret', 'esv.retries' => 1]);
+});
+
+it('saves the new reference with refetched text', function (): void {
+    $verse = Verse::factory()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16, 'text' => 'Old text']);
+    Http::fake(['api.esv.org/v3/passage/text/*' => Http::response(['passages' => ["And we know\n"]])]);
+
+    $this->artisan('verse:update', ['id' => $verse->id, 'book' => 'Romans', 'chapter' => '8', 'verse' => '28'])
+        ->expectsOutput('Verse updated.')
+        ->assertSuccessful();
+
+    Http::assertSent(fn (Request $request): bool => $request['q'] === 'Romans 8:28');
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => 'Romans', 'chapter' => 8, 'verse' => 28, 'text' => 'And we know']);
+});
+
+it('prints the validation errors and leaves the verse unchanged', function (): void {
+    $verse = Verse::factory()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16, 'text' => 'Saved text']);
+
+    $this->artisan('verse:update', ['id' => $verse->id, 'book' => 'John', 'chapter' => '22', 'verse' => '1'])
+        ->expectsOutput('John only has 21 chapters.')
+        ->assertFailed();
+
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => 'John', 'chapter' => 3, 'verse' => 16, 'text' => 'Saved text']);
+});
+
+it('fails for a verse that does not exist', function (): void {
+    $this->artisan('verse:update', ['id' => 999, 'book' => 'John', 'chapter' => '3', 'verse' => '16'])
+        ->expectsOutput('No verse found with that ID.')
+        ->assertFailed();
+});
+
+it('saves the new reference without text, and warns why, when no ESV API key is set', function (): void {
+    config(['esv.key' => '']);
+    $verse = Verse::factory()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16, 'text' => 'Old text']);
+
+    $this->artisan('verse:update', ['id' => $verse->id, 'book' => 'Romans', 'chapter' => '8', 'verse' => '28'])
+        ->expectsOutput("Verse saved, but its text wasn't pulled because no ESV API key is set.")
+        ->doesntExpectOutput('Verse updated.')
+        ->assertSuccessful();
+
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => 'Romans', 'chapter' => 8, 'verse' => 28, 'text' => null]);
+});

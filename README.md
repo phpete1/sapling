@@ -25,7 +25,7 @@ It's opinionated on purpose. Every new project starts with the same guardrails, 
 - **🔒 Ultra-strict by default.** PHPStan at max level with bleeding edge, strict Pint rules, Rector, `final` classes and `declare(strict_types=1)` everywhere.
 - **💯 100% coverage, enforced.** Both type coverage and line coverage must hit 100%, or the build fails. Nothing ships untested.
 - **🤖 AI-ready.** Laravel Boost comes pre-installed with house guidelines, so agents write code the Sapling way, not their way.
-- **🧱 Opinionated architecture.** Actions for writes, query classes for reads, custom builders, reusable rulesets, backed enums and one form request per controller method.
+- **🧱 Opinionated architecture.** Actions for writes, query classes for reads, custom builders, reusable rulesets, custom rule classes, backed enums and one form request per controller method.
 - **✂️ Stripped back.** No auth, no User model and no front-end framework. Add Livewire, Inertia or Fortify only when a project actually needs them.
 - **🛡️ Guarded commits.** GrumPHP checks every commit, and GitHub Actions runs the full suite on every push.
 
@@ -76,6 +76,7 @@ app/
 ├── Models/
 ├── Modules/                 # Bigger features, mirroring app/
 ├── Queries/{Resource}/      # Read-only, e.g. ActiveUsersQuery
+├── Rules/                   # Single validation checks, e.g. PostSlugExists
 └── Rulesets/{Resource}/     # Reusable validation rules, e.g. CreatePostRuleset
 ```
 

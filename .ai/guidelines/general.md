@@ -4,9 +4,11 @@ These are default conventions for this project. Follow them unless the user says
 
 - One class, one job. Keep classes small and focused.
 - Controllers never use models directly. They go through query classes for reads and action classes for writes.
+- External APIs are only called through integration classes. See the Integrations guideline.
 - Every class lives in a folder for its resource inside its type folder, even when it's the only file there:
   - `app/Actions/User/CreateUserAction.php`
   - `app/Queries/User/ActiveUsersQuery.php`
+  - `app/Integrations/Esv/FetchEsvPassageIntegration.php` (the service is the resource)
   - `app/Rulesets/User/CreateUserRuleset.php`
   - `app/Http/Controllers/User/UserController.php`
   - `app/Http/Requests/User/StoreUserRequest.php`

@@ -10,4 +10,5 @@ These are default conventions for this project. Follow them unless the user says
   - `app/Rulesets/User/CreateUserRuleset.php`
   - `app/Http/Controllers/User/UserController.php`
   - `app/Http/Requests/User/StoreUserRequest.php`
+- Exception for rule classes: general ones sit directly in `app/Rules/` with no resource folder. See the Rule Classes guideline.
 - Exception for modules: the module is already the resource, so there's no extra resource folder inside it. Use `app/Modules/User/Http/Controllers/UserController.php`, not `.../Controllers/User/UserController.php`.

@@ -12,7 +12,6 @@ use Illuminate\Support\Carbon;
 use Modules\VerseJournal\Builders\VerseBuilder;
 use Modules\VerseJournal\Database\Factories\VerseFactory;
 use Modules\VerseJournal\Enums\Book;
-use Override;
 
 /**
  * @property-read int $id
@@ -33,7 +32,6 @@ final class Verse extends Model
     /**
      * @var list<string>
      */
-    #[Override]
     public $fillable = [
         'book',
         'chapter',

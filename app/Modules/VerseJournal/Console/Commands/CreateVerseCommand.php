@@ -8,14 +8,12 @@ use Illuminate\Console\Command;
 use Modules\VerseJournal\Actions\CreateVerseAction;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Rulesets\CreateVerseRuleset;
-use Override;
 
 final class CreateVerseCommand extends Command
 {
     /**
      * @var string
      */
-    #[Override]
     public $signature = 'verse:create
         {book : The book, for example "John" or "1 Corinthians"}
         {chapter : The chapter number}
@@ -24,7 +22,6 @@ final class CreateVerseCommand extends Command
     /**
      * @var string
      */
-    #[Override]
     public $description = 'Fetch a verse from the ESV API and save it';
 
     public function handle(CreateVerseAction $createVerse): int

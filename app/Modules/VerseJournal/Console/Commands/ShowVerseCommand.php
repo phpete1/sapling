@@ -7,20 +7,17 @@ namespace Modules\VerseJournal\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Modules\VerseJournal\Queries\VerseByIdQuery;
-use Override;
 
 final class ShowVerseCommand extends Command
 {
     /**
      * @var string
      */
-    #[Override]
     public $signature = 'verse:show {id : The ID of the saved verse}';
 
     /**
      * @var string
      */
-    #[Override]
     public $description = 'Show a saved verse';
 
     public function handle(VerseByIdQuery $verseById): int

@@ -10,14 +10,12 @@ use Modules\VerseJournal\Actions\UpdateVerseAction;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Queries\VerseByIdQuery;
 use Modules\VerseJournal\Rulesets\UpdateVerseRuleset;
-use Override;
 
 final class UpdateVerseCommand extends Command
 {
     /**
      * @var string
      */
-    #[Override]
     public $signature = 'verse:update
         {id : The ID of the saved verse}
         {book : The book, for example "John" or "1 Corinthians"}
@@ -27,7 +25,6 @@ final class UpdateVerseCommand extends Command
     /**
      * @var string
      */
-    #[Override]
     public $description = 'Change a saved verse, refetching its text if the reference changes';
 
     public function handle(VerseByIdQuery $verseById, UpdateVerseAction $updateVerse): int

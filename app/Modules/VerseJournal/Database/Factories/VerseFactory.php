@@ -7,7 +7,6 @@ namespace Modules\VerseJournal\Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Models\Verse;
-use Override;
 
 /**
  * @extends Factory<Verse>
@@ -17,7 +16,6 @@ final class VerseFactory extends Factory
     /**
      * @var class-string<Verse>
      */
-    #[Override]
     public $model = Verse::class;
 
     /**

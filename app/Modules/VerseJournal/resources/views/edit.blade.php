@@ -1,9 +1,9 @@
 @extends('verse-journal::layout')
 
-@section('title', __('verse-journal::views.edit.title', ['reference' => $verse->book->label().' '.$verse->chapter.':'.$verse->verse]))
+@section('title', __('verse-journal::views.edit.title', ['reference' => $verse->reference()]))
 
 @section('content')
-    <h1 class="page-title">{{ __('verse-journal::views.edit.title', ['reference' => $verse->book->label().' '.$verse->chapter.':'.$verse->verse]) }}</h1>
+    <h1 class="page-title">{{ __('verse-journal::views.edit.title', ['reference' => $verse->reference()]) }}</h1>
 
     <div class="current-verse">
         <p class="current-verse__label">{{ __('verse-journal::views.edit.current_text') }}</p>

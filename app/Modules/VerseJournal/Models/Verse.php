@@ -50,4 +50,17 @@ final class Verse extends Model
             'verse' => 'integer',
         ];
     }
+
+    /**
+     * The reference to show people, in the app locale, for example "John 3:16".
+     * For the reference the ESV API expects, use Book::reference() instead.
+     */
+    public function reference(): string
+    {
+        return (string) __('verse-journal::messages.reference', [
+            'book' => $this->book->label(),
+            'chapter' => $this->chapter,
+            'verse' => $this->verse,
+        ]);
+    }
 }

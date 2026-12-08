@@ -36,7 +36,7 @@ final class ListVersesCommand extends Command
             (array) __('verse-journal::commands.list.headers'),
             $verses->map(fn (Verse $verse): array => [
                 $verse->id,
-                "{$verse->book->label()} {$verse->chapter}:{$verse->verse}",
+                $verse->reference(),
                 $verse->text ?? __('verse-journal::messages.text_missing'),
             ])->all(),
         );

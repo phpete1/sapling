@@ -15,7 +15,7 @@
         <div class="verse-list">
             @foreach ($verses as $verse)
                 <article class="verse-card">
-                    <a class="verse-card__reference" href="{{ route('verses.show', $verse->id) }}">{{ $verse->book->label() }} {{ $verse->chapter }}:{{ $verse->verse }}</a>
+                    <a class="verse-card__reference" href="{{ route('verses.show', $verse->id) }}">{{ $verse->reference() }}</a>
                     @if ($verse->text === null)
                         <p class="verse-card__missing">{{ __('verse-journal::messages.text_missing') }}</p>
                     @else

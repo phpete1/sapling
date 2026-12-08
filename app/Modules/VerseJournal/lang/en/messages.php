@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 return [
 
+    'reference' => ':book :chapter::verse',
+
     'saved' => 'Verse saved.',
 
     'updated' => 'Verse updated.',

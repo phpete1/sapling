@@ -37,7 +37,7 @@ final class ShowVerseCommand extends Command
             return self::FAILURE;
         }
 
-        $reference = "{$verse->book->label()} {$verse->chapter}:{$verse->verse}";
+        $reference = $verse->reference();
 
         if ($verse->text === null) {
             $this->info($reference);

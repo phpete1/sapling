@@ -1,10 +1,10 @@
 @extends('verse-journal::layout')
 
-@section('title', $verse->book->label().' '.$verse->chapter.':'.$verse->verse)
+@section('title', $verse->reference())
 
 @section('content')
     <article class="verse">
-        <h1 class="verse__reference">{{ $verse->book->label() }} {{ $verse->chapter }}:{{ $verse->verse }}</h1>
+        <h1 class="verse__reference">{{ $verse->reference() }}</h1>
         @if ($verse->text === null)
             <p class="verse__missing">{{ __('verse-journal::messages.text_missing') }}</p>
         @else

@@ -18,7 +18,7 @@ All tooling runs with a fixed 2G memory limit. Never use `-1`, so real memory le
 ### Translating Artisan commands
 
 - `$signature` is a plain public string with just the command name, arguments and options, and no help text, for example `'verse:delete {id} {--force}'`.
-- Never use `sprintf` to build a signature.
+- Never use `sprintf` to build a signature, or anywhere else. See the Code Style guideline.
 - Translate the description and help text in the constructor, after `parent::__construct()`. Not in `configure()`, because Laravel adds the signature's arguments and options after `configure()` runs.
 - Set the description with `$this->setDescription(__('...'))`.
 - Set each argument's and option's help text through `$this->getDefinition()`. Symfony has no setter for an existing argument's or option's description, so replace them with described copies that keep the same names and modes as the signature:

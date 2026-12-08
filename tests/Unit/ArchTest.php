@@ -227,6 +227,10 @@ test('stateless classes are readonly', function (): void {
     expect($violations)->toBeEmpty('These classes must be readonly: '.implode(', ', $violations));
 });
 
+arch('sprintf is not used in the app or its modules')
+    ->expect('sprintf')
+    ->not->toBeUsedIn(['App', 'Modules']);
+
 arch('rule classes implement ValidationRule')
     ->expect(array_values(typeNamespaces('Rules')))
     ->toImplement(ValidationRule::class);

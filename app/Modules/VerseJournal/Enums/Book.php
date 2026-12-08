@@ -262,6 +262,6 @@ enum Book: int
      */
     public function reference(int $chapter, int $verse): string
     {
-        return sprintf('%s %d:%d', $this->esvName(), $chapter, $verse);
+        return "{$this->esvName()} {$chapter}:{$verse}";
     }
 }

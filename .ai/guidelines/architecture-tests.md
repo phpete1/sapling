@@ -12,6 +12,7 @@
 - It checks that every class in the `Actions`, `Queries`, `Rulesets`, `Rules` and `Integrations` namespaces, in the app and each module, is `readonly`. `statelessClasses()` skips the classes that can't be, as the General guideline describes:
   - a class that extends a class that isn't `readonly`, unless the parent is itself one of these classes, such as an integration's service base class, which must be `readonly` too
   - a class that implements `DataAwareRule` or `ValidatorAwareRule`, because Laravel writes to it after it's created
+- It checks that `sprintf` is not used anywhere in the `App` or `Modules` namespaces.
 - The strict preset ignores abstract classes, which are found automatically across the app and its modules. They can't pass it, because it requires `final` and bans abstract classes. That's the only exception to it.
   - Separate tests make abstract classes still use strict types and strict equality.
   - Abstract classes may have `protected` methods, for members meant only for their child classes.

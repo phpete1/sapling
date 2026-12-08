@@ -43,7 +43,7 @@ final class DeleteVerseCommand extends Command
             return self::FAILURE;
         }
 
-        $reference = sprintf('%s %d:%d', $verse->book->label(), $verse->chapter, $verse->verse);
+        $reference = $verse->book->reference($verse->chapter, $verse->verse);
 
         if (! $this->option('force') && ! $this->confirm((string) __('verse-journal::commands.delete.confirm', ['reference' => $reference]))) {
             $this->info((string) __('verse-journal::commands.delete.cancelled'));

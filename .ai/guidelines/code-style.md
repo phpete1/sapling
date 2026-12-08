@@ -8,6 +8,8 @@ These are enforced by Pint and Rector. Write code this way from the start:
 - Use strict comparison (`===`, `!==`).
 - Use immutable dates (`CarbonImmutable` / `DateTimeImmutable`).
 - Use `mb_*` string functions.
+- Never use `sprintf`. Use `__()` with `:placeholders` for user-facing strings, and string interpolation for anything else, for example `"{$book} {$chapter}:{$verse}"`. An arch test enforces this.
+- When a model or enum already has a method that formats a value, such as `Book::reference()`, call it instead of rebuilding the string.
 - Import global classes, functions and constants with `use`, rather than prefixing them with `\`.
 - Every parameter, return and property has a type.
 - Use early returns, with no useless `else` or `elseif`.

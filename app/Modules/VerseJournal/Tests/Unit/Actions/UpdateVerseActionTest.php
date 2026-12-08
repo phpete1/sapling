@@ -48,7 +48,7 @@ it('leaves the verse unchanged when the ESV API fails', function (): void {
     expect(fn () => resolve(UpdateVerseAction::class)->handle($verse, ['book' => Book::Romans, 'chapter' => 8, 'verse' => 28]))
         ->toThrow(RequestException::class);
 
-    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => 'John', 'chapter' => 3, 'verse' => 16, 'text' => 'Saved text']);
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => 'Saved text']);
 });
 
 it('clears the old text instead of fetching when the reference changes with no ESV API key set', function (): void {
@@ -59,7 +59,7 @@ it('clears the old text instead of fetching when the reference changes with no E
     resolve(UpdateVerseAction::class)->handle($verse, ['book' => Book::Romans, 'chapter' => 8, 'verse' => 28]);
 
     Http::assertNothingSent();
-    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => 'Romans', 'chapter' => 8, 'verse' => 28, 'text' => null]);
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::Romans->value, 'chapter' => 8, 'verse' => 28, 'text' => null]);
 });
 
 it('fills in missing text on re-save once an ESV API key is set, even with the same reference', function (): void {

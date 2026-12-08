@@ -47,8 +47,11 @@ final class UpdateVerseCommand extends Command
             return self::FAILURE;
         }
 
+        $bookName = (string) $this->argument('book');
+        $book = Book::tryFromLabel($bookName);
+
         $validator = validator(
-            $this->arguments(),
+            [...$this->arguments(), 'book' => $book instanceof Book ? $book->value : $bookName],
             resolve(UpdateVerseRuleset::class)->handle(),
         );
 
@@ -63,7 +66,7 @@ final class UpdateVerseCommand extends Command
         $validated = $validator->safe();
 
         $updateVerse->handle($verse, [
-            'book' => Book::from($validated->string('book')->toString()),
+            'book' => Book::from($validated->integer('book')),
             'chapter' => $validated->integer('chapter'),
             'verse' => $validated->integer('verse'),
         ]);

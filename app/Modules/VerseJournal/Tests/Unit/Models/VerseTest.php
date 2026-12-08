@@ -7,7 +7,7 @@ use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Models\Verse;
 
 it('casts the book to the Book enum and the chapter and verse to integers', function (): void {
-    $verse = Verse::factory()->create(['book' => 'John', 'chapter' => '3', 'verse' => '16']);
+    $verse = Verse::factory()->create(['book' => Book::John->value, 'chapter' => '3', 'verse' => '16']);
 
     $fresh = $verse->fresh();
 

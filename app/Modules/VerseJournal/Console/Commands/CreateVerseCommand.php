@@ -35,8 +35,11 @@ final class CreateVerseCommand extends Command
 
     public function handle(CreateVerseAction $createVerse): int
     {
+        $bookName = (string) $this->argument('book');
+        $book = Book::tryFromLabel($bookName);
+
         $validator = validator(
-            $this->arguments(),
+            [...$this->arguments(), 'book' => $book instanceof Book ? $book->value : $bookName],
             resolve(CreateVerseRuleset::class)->handle(),
         );
 
@@ -51,7 +54,7 @@ final class CreateVerseCommand extends Command
         $validated = $validator->safe();
 
         $verse = $createVerse->handle([
-            'book' => Book::from($validated->string('book')->toString()),
+            'book' => Book::from($validated->integer('book')),
             'chapter' => $validated->integer('chapter'),
             'verse' => $validated->integer('verse'),
         ]);

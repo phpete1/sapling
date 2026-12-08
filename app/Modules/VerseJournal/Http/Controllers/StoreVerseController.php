@@ -14,7 +14,7 @@ final class StoreVerseController
     public function __invoke(StoreVerseRequest $request, CreateVerseAction $createVerse): RedirectResponse
     {
         $verse = $createVerse->handle([
-            'book' => Book::from($request->string('book')->toString()),
+            'book' => Book::from($request->integer('book')),
             'chapter' => $request->integer('chapter'),
             'verse' => $request->integer('verse'),
         ]);

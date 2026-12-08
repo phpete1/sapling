@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Http\Requests\UpdateVerseRequest;
 use Modules\VerseJournal\Models\Verse;
 
@@ -24,7 +25,7 @@ it('requires a book, chapter and verse', function (): void {
 it('rejects a reference that is not in the Bible', function (array $input, string $field, string $message): void {
     $verse = Verse::factory()->create();
 
-    $response = $this->put(route('verses.update', $verse->id), [...['book' => 'John', 'chapter' => '3', 'verse' => '16'], ...$input]);
+    $response = $this->put(route('verses.update', $verse->id), [...['book' => Book::John->value, 'chapter' => '3', 'verse' => '16'], ...$input]);
 
     $response->assertSessionHasErrors([$field => $message]);
 })->with([

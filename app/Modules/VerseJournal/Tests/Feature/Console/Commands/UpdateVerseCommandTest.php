@@ -20,7 +20,7 @@ it('saves the new reference with refetched text', function (): void {
         ->assertSuccessful();
 
     Http::assertSent(fn (Request $request): bool => $request['q'] === 'Romans 8:28');
-    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => 'Romans', 'chapter' => 8, 'verse' => 28, 'text' => 'And we know']);
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::Romans->value, 'chapter' => 8, 'verse' => 28, 'text' => 'And we know']);
 });
 
 it('prints the validation errors and leaves the verse unchanged', function (): void {
@@ -30,7 +30,7 @@ it('prints the validation errors and leaves the verse unchanged', function (): v
         ->expectsOutput('John only has 21 chapters.')
         ->assertFailed();
 
-    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => 'John', 'chapter' => 3, 'verse' => 16, 'text' => 'Saved text']);
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => 'Saved text']);
 });
 
 it('fails for a verse that does not exist', function (): void {
@@ -48,5 +48,5 @@ it('saves the new reference without text, and warns why, when no ESV API key is 
         ->doesntExpectOutput('Verse updated.')
         ->assertSuccessful();
 
-    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => 'Romans', 'chapter' => 8, 'verse' => 28, 'text' => null]);
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::Romans->value, 'chapter' => 8, 'verse' => 28, 'text' => null]);
 });

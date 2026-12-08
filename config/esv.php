@@ -16,7 +16,7 @@ return [
 
     'url' => env('ESV_URL', 'https://api.esv.org/v3'),
 
-    'key' => env('ESV_KEY', null),
+    'key' => env('ESV_KEY'),
 
     'timeout' => 10,
 

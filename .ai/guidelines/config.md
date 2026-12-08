@@ -1,13 +1,14 @@
 ## Config
 
-- Every `env()` call in a config file has a sensible default, so a missing `.env` entry falls back instead of erroring. For example, a service's base URL defaults to its real URL:
+- Give every `env()` call in a config file a sensible non-null default when a missing `.env` entry should fall back to a value. For example, a service's base URL defaults to its real URL:
 
 ```php
 'url' => env('ESV_URL', 'https://api.esv.org/v3'),
 ```
 
-- Secrets such as API keys are the exception: default them to `null`, and never put a real secret in a default.
+- Secrets such as API keys default to `null`. Never put a real secret in a default.
+- You don't need to specify `null` as a default, because `env()` returns `null` itself when no default is given:
 
 ```php
-'key' => env('ESV_KEY', null),
+'key' => env('ESV_KEY'),
 ```

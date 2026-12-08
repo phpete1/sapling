@@ -24,6 +24,7 @@ return RectorConfig::configure()
     )
     ->withSkip([
         '*/tests/*',
+        '*/Tests/*',
         AddOverrideAttributeToOverriddenPropertiesRector::class,
         // Every controller method takes its own form request, which validates
         // and authorises just by being resolved, even if the body never reads it.

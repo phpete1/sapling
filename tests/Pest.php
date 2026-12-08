@@ -22,7 +22,7 @@ pest()->extend(TestCase::class)
     ->beforeEach(function (): void {
         Http::preventStrayRequests();
     })
-    ->in('Feature', 'Unit');
+    ->in('Feature', 'Unit', '../app/Modules/*/Tests/Feature', '../app/Modules/*/Tests/Unit');
 
 /*
 |--------------------------------------------------------------------------

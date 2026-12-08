@@ -26,8 +26,8 @@ return RectorConfig::configure()
         '*/tests/*',
         '*/Tests/*',
         AddOverrideAttributeToOverriddenPropertiesRector::class,
-        // Every controller method takes its own form request, which validates
-        // and authorises just by being resolved, even if the body never reads it.
+        // A form request validates and authorises just by being resolved, so a
+        // controller can take one even if the body never reads it.
         RemoveUnusedPublicMethodParameterRector::class => [
             __DIR__.'/app/Http/Controllers/*',
             __DIR__.'/app/Modules/*/Http/Controllers/*',

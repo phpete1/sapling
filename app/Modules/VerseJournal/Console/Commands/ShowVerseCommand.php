@@ -7,21 +7,24 @@ namespace Modules\VerseJournal\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Modules\VerseJournal\Queries\VerseByIdQuery;
+use Symfony\Component\Console\Input\InputArgument;
 
 final class ShowVerseCommand extends Command
 {
     /**
      * @var string
      */
-    public $signature = 'verse:show {id : %s}';
+    public $signature = 'verse:show {id}';
 
     public function __construct()
     {
-        $this->signature = sprintf($this->signature, (string) __('verse-journal::commands.arguments.id'));
-
         parent::__construct();
 
         $this->setDescription((string) __('verse-journal::commands.show.description'));
+
+        $this->getDefinition()->setArguments([
+            new InputArgument('id', InputArgument::REQUIRED, (string) __('verse-journal::commands.arguments.id')),
+        ]);
     }
 
     public function handle(VerseByIdQuery $verseById): int

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Modules\VerseJournal\Console\Commands\ShowVerseCommand;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Models\Verse;
 
@@ -33,4 +34,11 @@ it('shows the reference and a placeholder when the text was not pulled', functio
         ->expectsOutput('Text not pulled yet. Set an ESV API key, then save this verse again.')
         ->doesntExpectOutput('ESV copyright notice.')
         ->assertSuccessful();
+});
+
+it('describes itself and its argument from the lang file', function (): void {
+    $command = resolve(ShowVerseCommand::class);
+
+    expect($command->getDescription())->toBe('Show a saved verse')
+        ->and($command->getDefinition()->getArgument('id')->getDescription())->toBe('The ID of the saved verse');
 });

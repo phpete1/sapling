@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Modules\VerseJournal\Console\Commands\ListVersesCommand;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Models\Verse;
 
@@ -37,4 +38,8 @@ it('lists a verse whose text was not pulled with a placeholder', function (): vo
             [$verse->id, 'John 3:16', 'Text not pulled yet. Set an ESV API key, then save this verse again.'],
         ])
         ->assertSuccessful();
+});
+
+it('describes itself from the lang file', function (): void {
+    expect(resolve(ListVersesCommand::class)->getDescription())->toBe('List saved verses in Bible order');
 });

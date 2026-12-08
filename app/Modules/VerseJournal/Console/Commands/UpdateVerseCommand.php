@@ -10,31 +10,27 @@ use Modules\VerseJournal\Actions\UpdateVerseAction;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Queries\VerseByIdQuery;
 use Modules\VerseJournal\Rulesets\UpdateVerseRuleset;
+use Symfony\Component\Console\Input\InputArgument;
 
 final class UpdateVerseCommand extends Command
 {
     /**
      * @var string
      */
-    public $signature = 'verse:update
-        {id : %1$s}
-        {book : %2$s}
-        {chapter : %3$s}
-        {verse : %4$s}';
+    public $signature = 'verse:update {id} {book} {chapter} {verse}';
 
     public function __construct()
     {
-        $this->signature = sprintf(
-            $this->signature,
-            (string) __('verse-journal::commands.arguments.id'),
-            (string) __('verse-journal::commands.arguments.book'),
-            (string) __('verse-journal::commands.arguments.chapter'),
-            (string) __('verse-journal::commands.arguments.verse'),
-        );
-
         parent::__construct();
 
         $this->setDescription((string) __('verse-journal::commands.update.description'));
+
+        $this->getDefinition()->setArguments([
+            new InputArgument('id', InputArgument::REQUIRED, (string) __('verse-journal::commands.arguments.id')),
+            new InputArgument('book', InputArgument::REQUIRED, (string) __('verse-journal::commands.arguments.book')),
+            new InputArgument('chapter', InputArgument::REQUIRED, (string) __('verse-journal::commands.arguments.chapter')),
+            new InputArgument('verse', InputArgument::REQUIRED, (string) __('verse-journal::commands.arguments.verse')),
+        ]);
     }
 
     public function handle(VerseByIdQuery $verseById, UpdateVerseAction $updateVerse): int

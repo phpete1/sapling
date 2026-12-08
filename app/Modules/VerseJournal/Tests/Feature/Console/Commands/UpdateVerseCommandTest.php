@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Lang;
+use Modules\VerseJournal\Console\Commands\UpdateVerseCommand;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Models\Verse;
 
@@ -76,4 +77,15 @@ it('saves the new reference without text, and warns why, when no ESV API key is 
         ->assertSuccessful();
 
     $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::Romans->value, 'chapter' => 8, 'verse' => 28, 'text' => null]);
+});
+
+it('describes itself and its arguments from the lang file', function (): void {
+    $command = resolve(UpdateVerseCommand::class);
+    $definition = $command->getDefinition();
+
+    expect($command->getDescription())->toBe('Change a saved verse, refetching its text if the reference changes')
+        ->and($definition->getArgument('id')->getDescription())->toBe('The ID of the saved verse')
+        ->and($definition->getArgument('book')->getDescription())->toBe('The book, for example "John" or "1 Corinthians"')
+        ->and($definition->getArgument('chapter')->getDescription())->toBe('The chapter number')
+        ->and($definition->getArgument('verse')->getDescription())->toBe('The verse number');
 });

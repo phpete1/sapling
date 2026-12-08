@@ -6,3 +6,4 @@
 - In a non-modular app, everything goes in the root `lang/` folder.
 - Exception: third-party legal or licensing text that must stay word for word, such as the ESV copyright notice, lives in config, not in lang files, for example `config('esv.copyright')`. A lang file invites translation, and the licence may forbid that. Controllers pass it to their views as a variable.
 - Group keys into files by purpose, such as `messages.php` and `commands.php`. Don't create one language file per class.
+- Artisan commands take their description and their arguments' and options' help text from the lang file. The signature holds no help text and is never built with `sprintf`. In the constructor, after `parent::__construct()`, set the description with `$this->setDescription(__('...'))` and each argument's and option's help text through `$this->getDefinition()`. See the Commands guideline.

@@ -8,27 +8,29 @@ use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Modules\VerseJournal\Actions\DestroyVerseAction;
 use Modules\VerseJournal\Queries\VerseByIdQuery;
+use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputOption;
 
 final class DeleteVerseCommand extends Command
 {
     /**
      * @var string
      */
-    public $signature = 'verse:delete
-        {id : %1$s}
-        {--force : %2$s}';
+    public $signature = 'verse:delete {id} {--force}';
 
     public function __construct()
     {
-        $this->signature = sprintf(
-            $this->signature,
-            (string) __('verse-journal::commands.arguments.id'),
-            (string) __('verse-journal::commands.delete.force'),
-        );
-
         parent::__construct();
 
         $this->setDescription((string) __('verse-journal::commands.delete.description'));
+
+        $this->getDefinition()->setArguments([
+            new InputArgument('id', InputArgument::REQUIRED, (string) __('verse-journal::commands.arguments.id')),
+        ]);
+
+        $this->getDefinition()->setOptions([
+            new InputOption('force', null, InputOption::VALUE_NONE, (string) __('verse-journal::commands.delete.force')),
+        ]);
     }
 
     public function handle(VerseByIdQuery $verseById, DestroyVerseAction $destroyVerse): int

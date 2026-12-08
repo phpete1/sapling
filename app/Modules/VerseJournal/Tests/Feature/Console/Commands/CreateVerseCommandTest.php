@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Lang;
+use Modules\VerseJournal\Console\Commands\CreateVerseCommand;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Models\Verse;
 
@@ -65,4 +66,14 @@ it('still saves the verse without text, and warns why, when no ESV API key is se
         ->assertSuccessful();
 
     $this->assertDatabaseHas('verses', ['book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => null]);
+});
+
+it('describes itself and its arguments from the lang file', function (): void {
+    $command = resolve(CreateVerseCommand::class);
+    $definition = $command->getDefinition();
+
+    expect($command->getDescription())->toBe('Fetch a verse from the ESV API and save it')
+        ->and($definition->getArgument('book')->getDescription())->toBe('The book, for example "John" or "1 Corinthians"')
+        ->and($definition->getArgument('chapter')->getDescription())->toBe('The chapter number')
+        ->and($definition->getArgument('verse')->getDescription())->toBe('The verse number');
 });

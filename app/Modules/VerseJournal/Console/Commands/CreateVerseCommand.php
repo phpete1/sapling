@@ -8,29 +8,26 @@ use Illuminate\Console\Command;
 use Modules\VerseJournal\Actions\CreateVerseAction;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Rulesets\CreateVerseRuleset;
+use Symfony\Component\Console\Input\InputArgument;
 
 final class CreateVerseCommand extends Command
 {
     /**
      * @var string
      */
-    public $signature = 'verse:create
-        {book : %1$s}
-        {chapter : %2$s}
-        {verse : %3$s}';
+    public $signature = 'verse:create {book} {chapter} {verse}';
 
     public function __construct()
     {
-        $this->signature = sprintf(
-            $this->signature,
-            (string) __('verse-journal::commands.arguments.book'),
-            (string) __('verse-journal::commands.arguments.chapter'),
-            (string) __('verse-journal::commands.arguments.verse'),
-        );
-
         parent::__construct();
 
         $this->setDescription((string) __('verse-journal::commands.create.description'));
+
+        $this->getDefinition()->setArguments([
+            new InputArgument('book', InputArgument::REQUIRED, (string) __('verse-journal::commands.arguments.book')),
+            new InputArgument('chapter', InputArgument::REQUIRED, (string) __('verse-journal::commands.arguments.chapter')),
+            new InputArgument('verse', InputArgument::REQUIRED, (string) __('verse-journal::commands.arguments.verse')),
+        ]);
     }
 
     public function handle(CreateVerseAction $createVerse): int

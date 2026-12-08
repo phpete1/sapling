@@ -32,6 +32,17 @@ it('prints every validation error and saves nothing', function (): void {
     expect(Verse::query()->count())->toBe(0);
 });
 
+it('only accepts the book by name', function (string $book): void {
+    $this->artisan('verse:create', ['book' => $book, 'chapter' => '3', 'verse' => '16'])
+        ->expectsOutput("That book doesn't exist.")
+        ->assertFailed();
+
+    expect(Verse::query()->count())->toBe(0);
+})->with([
+    'its position' => ['43'],
+    'its abbreviation' => ['Matt'],
+]);
+
 it('still saves the verse without text, and warns why, when no ESV API key is set', function (): void {
     config(['esv.key' => '']);
 

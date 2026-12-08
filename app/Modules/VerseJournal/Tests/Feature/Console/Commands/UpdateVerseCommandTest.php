@@ -33,6 +33,19 @@ it('prints the validation errors and leaves the verse unchanged', function (): v
     $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => 'Saved text']);
 });
 
+it('only accepts the book by name', function (string $book): void {
+    $verse = Verse::factory()->create(['book' => Book::Romans, 'chapter' => 8, 'verse' => 28, 'text' => 'Saved text']);
+
+    $this->artisan('verse:update', ['id' => $verse->id, 'book' => $book, 'chapter' => '3', 'verse' => '16'])
+        ->expectsOutput("That book doesn't exist.")
+        ->assertFailed();
+
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::Romans->value, 'chapter' => 8, 'verse' => 28]);
+})->with([
+    'its position' => ['43'],
+    'its abbreviation' => ['Matt'],
+]);
+
 it('fails for a verse that does not exist', function (): void {
     $this->artisan('verse:update', ['id' => 999, 'book' => 'John', 'chapter' => '3', 'verse' => '16'])
         ->expectsOutput('No verse found with that ID.')

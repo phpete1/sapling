@@ -15,32 +15,34 @@ final class ListVersesCommand extends Command
      */
     public $signature = 'verse:list';
 
-    /**
-     * @var string
-     */
-    public $description = 'List saved verses in Bible order';
+    public function __construct()
+    {
+        parent::__construct();
+
+        $this->setDescription((string) __('verse-journal::commands.list.description'));
+    }
 
     public function handle(SavedVersesQuery $savedVerses): int
     {
         $verses = $savedVerses->handle();
 
         if ($verses->isEmpty()) {
-            $this->info('No verses saved yet.');
+            $this->info((string) __('verse-journal::commands.list.empty'));
 
             return self::SUCCESS;
         }
 
         $this->table(
-            ['ID', 'Reference', 'Text (ESV)'],
+            (array) __('verse-journal::commands.list.headers'),
             $verses->map(fn (Verse $verse): array => [
                 $verse->id,
-                $verse->book->reference($verse->chapter, $verse->verse),
+                sprintf('%s %d:%d', $verse->book->label(), $verse->chapter, $verse->verse),
                 $verse->text ?? __('verse-journal::messages.text_missing'),
             ])->all(),
         );
 
         $this->newLine();
-        $this->line(config()->string('esv.copyright'));
+        $this->line((string) __('verse-journal::messages.esv_copyright'));
 
         return self::SUCCESS;
     }

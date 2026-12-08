@@ -15,14 +15,23 @@ final class CreateVerseCommand extends Command
      * @var string
      */
     public $signature = 'verse:create
-        {book : The book, for example "John" or "1 Corinthians"}
-        {chapter : The chapter number}
-        {verse : The verse number}';
+        {book : %1$s}
+        {chapter : %2$s}
+        {verse : %3$s}';
 
-    /**
-     * @var string
-     */
-    public $description = 'Fetch a verse from the ESV API and save it';
+    public function __construct()
+    {
+        $this->signature = sprintf(
+            $this->signature,
+            (string) __('verse-journal::commands.arguments.book'),
+            (string) __('verse-journal::commands.arguments.chapter'),
+            (string) __('verse-journal::commands.arguments.verse'),
+        );
+
+        parent::__construct();
+
+        $this->setDescription((string) __('verse-journal::commands.create.description'));
+    }
 
     public function handle(CreateVerseAction $createVerse): int
     {

@@ -17,22 +17,32 @@ final class UpdateVerseCommand extends Command
      * @var string
      */
     public $signature = 'verse:update
-        {id : The ID of the saved verse}
-        {book : The book, for example "John" or "1 Corinthians"}
-        {chapter : The chapter number}
-        {verse : The verse number}';
+        {id : %1$s}
+        {book : %2$s}
+        {chapter : %3$s}
+        {verse : %4$s}';
 
-    /**
-     * @var string
-     */
-    public $description = 'Change a saved verse, refetching its text if the reference changes';
+    public function __construct()
+    {
+        $this->signature = sprintf(
+            $this->signature,
+            (string) __('verse-journal::commands.arguments.id'),
+            (string) __('verse-journal::commands.arguments.book'),
+            (string) __('verse-journal::commands.arguments.chapter'),
+            (string) __('verse-journal::commands.arguments.verse'),
+        );
+
+        parent::__construct();
+
+        $this->setDescription((string) __('verse-journal::commands.update.description'));
+    }
 
     public function handle(VerseByIdQuery $verseById, UpdateVerseAction $updateVerse): int
     {
         try {
             $verse = $verseById->handle((int) $this->argument('id'));
         } catch (ModelNotFoundException) {
-            $this->error('No verse found with that ID.');
+            $this->error((string) __('verse-journal::commands.not_found'));
 
             return self::FAILURE;
         }

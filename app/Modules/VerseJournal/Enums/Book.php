@@ -82,7 +82,7 @@ enum Book: string
      */
     public function label(): string
     {
-        return $this->value;
+        return (string) __('verse-journal::books.labels.'.$this->name);
     }
 
     /**
@@ -90,74 +90,7 @@ enum Book: string
      */
     public function shortLabel(): string
     {
-        return match ($this) {
-            self::Genesis => 'Gen',
-            self::Exodus => 'Exod',
-            self::Leviticus => 'Lev',
-            self::Numbers => 'Num',
-            self::Deuteronomy => 'Deut',
-            self::Joshua => 'Josh',
-            self::Judges => 'Judg',
-            self::Ruth => 'Ruth',
-            self::FirstSamuel => '1 Sam',
-            self::SecondSamuel => '2 Sam',
-            self::FirstKings => '1 Kgs',
-            self::SecondKings => '2 Kgs',
-            self::FirstChronicles => '1 Chr',
-            self::SecondChronicles => '2 Chr',
-            self::Ezra => 'Ezra',
-            self::Nehemiah => 'Neh',
-            self::Esther => 'Esth',
-            self::Job => 'Job',
-            self::Psalms => 'Ps',
-            self::Proverbs => 'Prov',
-            self::Ecclesiastes => 'Eccl',
-            self::SongOfSolomon => 'Song',
-            self::Isaiah => 'Isa',
-            self::Jeremiah => 'Jer',
-            self::Lamentations => 'Lam',
-            self::Ezekiel => 'Ezek',
-            self::Daniel => 'Dan',
-            self::Hosea => 'Hos',
-            self::Joel => 'Joel',
-            self::Amos => 'Amos',
-            self::Obadiah => 'Obad',
-            self::Jonah => 'Jonah',
-            self::Micah => 'Mic',
-            self::Nahum => 'Nah',
-            self::Habakkuk => 'Hab',
-            self::Zephaniah => 'Zeph',
-            self::Haggai => 'Hag',
-            self::Zechariah => 'Zech',
-            self::Malachi => 'Mal',
-            self::Matthew => 'Matt',
-            self::Mark => 'Mark',
-            self::Luke => 'Luke',
-            self::John => 'John',
-            self::Acts => 'Acts',
-            self::Romans => 'Rom',
-            self::FirstCorinthians => '1 Cor',
-            self::SecondCorinthians => '2 Cor',
-            self::Galatians => 'Gal',
-            self::Ephesians => 'Eph',
-            self::Philippians => 'Phil',
-            self::Colossians => 'Col',
-            self::FirstThessalonians => '1 Thess',
-            self::SecondThessalonians => '2 Thess',
-            self::FirstTimothy => '1 Tim',
-            self::SecondTimothy => '2 Tim',
-            self::Titus => 'Titus',
-            self::Philemon => 'Phlm',
-            self::Hebrews => 'Heb',
-            self::James => 'Jas',
-            self::FirstPeter => '1 Pet',
-            self::SecondPeter => '2 Pet',
-            self::FirstJohn => '1 John',
-            self::SecondJohn => '2 John',
-            self::ThirdJohn => '3 John',
-            self::Jude => 'Jude',
-            self::Revelation => 'Rev',
-        };
+        return (string) __('verse-journal::books.short_labels.'.$this->name);
     }
 
     /**

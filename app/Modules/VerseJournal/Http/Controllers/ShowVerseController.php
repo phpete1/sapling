@@ -14,7 +14,6 @@ final class ShowVerseController
     {
         return view('verse-journal::show', [
             'verse' => $verseById->handle($id),
-            'copyright' => config()->string('esv.copyright'),
         ]);
     }
 }

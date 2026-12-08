@@ -41,13 +41,8 @@ final class ChapterExistsInBookRule implements DataAwareRule, ValidationRule
             return;
         }
 
-        $message = $book->chapterCount() === 1
-            ? 'verse-journal::validation.chapter_exists_singular'
-            : 'verse-journal::validation.chapter_exists_plural';
-
-        $fail((string) __($message, [
+        $fail(trans_choice('verse-journal::validation.chapter_exists', $book->chapterCount(), [
             'book' => $book->label(),
-            'count' => $book->chapterCount(),
         ]));
     }
 }

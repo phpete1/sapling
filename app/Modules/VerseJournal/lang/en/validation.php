@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 return [
 
-    'chapter_exists_singular' => ':book only has :count chapter.',
-
-    'chapter_exists_plural' => ':book only has :count chapters.',
+    'chapter_exists' => '{1} :book only has 1 chapter.|[2,*] :book only has :count chapters.',
 
 ];

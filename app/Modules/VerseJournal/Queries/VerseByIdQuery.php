@@ -6,7 +6,7 @@ namespace Modules\VerseJournal\Queries;
 
 use Modules\VerseJournal\Models\Verse;
 
-final class VerseByIdQuery
+final readonly class VerseByIdQuery
 {
     /**
      * Throws ModelNotFoundException (a 404 over HTTP) when no verse matches.

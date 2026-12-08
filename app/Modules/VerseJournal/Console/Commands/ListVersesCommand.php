@@ -7,21 +7,18 @@ namespace Modules\VerseJournal\Console\Commands;
 use Illuminate\Console\Command;
 use Modules\VerseJournal\Models\Verse;
 use Modules\VerseJournal\Queries\SavedVersesQuery;
-use Override;
 
 final class ListVersesCommand extends Command
 {
     /**
      * @var string
      */
-    #[Override]
-    protected $signature = 'verse:list';
+    public $signature = 'verse:list';
 
     /**
      * @var string
      */
-    #[Override]
-    protected $description = 'List saved verses in Bible order';
+    public $description = 'List saved verses in Bible order';
 
     public function handle(SavedVersesQuery $savedVerses): int
     {

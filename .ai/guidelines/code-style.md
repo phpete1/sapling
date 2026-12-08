@@ -4,7 +4,7 @@ These are enforced by Pint and Rector. Write code this way from the start:
 
 - `declare(strict_types=1);` in every PHP file.
 - Concrete classes are `final`. Abstract classes are not, and their public methods can be overridden.
-- In final classes, use `private` rather than `protected` unless it overrides a parent method.
+- Never use `protected` methods or properties. Use `public` or `private`, and make members that override framework defaults `public`. Abstract classes are the one exception. See the General guideline.
 - Use strict comparison (`===`, `!==`).
 - Use immutable dates (`CarbonImmutable` / `DateTimeImmutable`).
 - Use `mb_*` string functions.

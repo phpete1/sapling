@@ -12,7 +12,6 @@ use Illuminate\Support\Carbon;
 use Modules\VerseJournal\Builders\VerseBuilder;
 use Modules\VerseJournal\Database\Factories\VerseFactory;
 use Modules\VerseJournal\Enums\Book;
-use Override;
 
 /**
  * @property-read int $id
@@ -33,8 +32,7 @@ final class Verse extends Model
     /**
      * @var list<string>
      */
-    #[Override]
-    protected $fillable = [
+    public $fillable = [
         'book',
         'chapter',
         'verse',
@@ -42,9 +40,6 @@ final class Verse extends Model
     ];
 
     /**
-     * Public rather than protected, because the strict arch preset allows
-     * no protected methods. Widening an overridden method is allowed.
-     *
      * @return array<string, string>
      */
     public function casts(): array

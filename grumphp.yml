@@ -2,7 +2,7 @@ grumphp:
   tasks:
       phpstan:
         "use_grumphp_paths": false
-        "memory_limit": "1g"
+        "memory_limit": "2G"
       rector:
       shell:
         scripts:

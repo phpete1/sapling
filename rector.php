@@ -15,6 +15,9 @@ return RectorConfig::configure()
         __DIR__.'/bootstrap/app.php',
         __DIR__.'/bootstrap/providers.php',
     ])
+    // Rector's binary sets memory_limit to -1 on startup, so `php -d` can't cap it.
+    // This runs after that and is passed on to the parallel workers.
+    ->withMemoryLimit('2G')
     ->withPhpSets()
     ->withPreparedSets(
         deadCode: true,

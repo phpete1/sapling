@@ -7,6 +7,14 @@
 - `composer test:unit`: runs Pest, requiring 100% code coverage (PCOV).
 - `composer test`: runs all of the above. Run it before calling any task done.
 
+### Memory limit
+
+All tooling runs with a fixed 2G memory limit. Never use `-1`, so real memory leaks still fail.
+
+- Pest: `<ini name="memory_limit" value="2G"/>` in `phpunit.xml`.
+- PHPStan: `--memory-limit=2G` in the `test:types` composer script, and `memory_limit: "2G"` on the GrumPHP `phpstan` task.
+- Rector: `->withMemoryLimit('2G')` in `rector.php`. This covers the composer scripts, GrumPHP and Rector's parallel workers. Don't use `php -d memory_limit=2G`, because Rector's binary sets the limit to `-1` on startup and overrides it.
+
 ### Translating Artisan commands
 
 - `$signature` is a plain public string with just the command name, arguments and options, and no help text, for example `'verse:delete {id} {--force}'`.

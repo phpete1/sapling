@@ -1,0 +1,17 @@
+/*
+ * Verse Journal stylesheet entry. Every Blade view has its own CSS file next
+ * to it in this folder (mirroring resources/views), which styles that view's
+ * classes with @apply. This file only loads Tailwind and pulls them together.
+ *
+ * source(none): the views carry no Tailwind classes, so there's nothing to
+ * scan. Only the utilities used through @apply end up in the build.
+ */
+@import 'tailwindcss' source(none);
+
+@import './layout.css';
+@import './index.css';
+@import './show.css';
+@import './create.css';
+@import './edit.css';
+@import './partials/esv-notice.css';
+@import './partials/verse-fields.css';

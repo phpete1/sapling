@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 /*
@@ -18,7 +19,10 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
-    ->in('Feature', 'Unit');
+    ->beforeEach(function (): void {
+        Http::preventStrayRequests();
+    })
+    ->in('Feature', 'Unit', '../app/Modules/*/Tests/Feature', '../app/Modules/*/Tests/Unit');
 
 /*
 |--------------------------------------------------------------------------

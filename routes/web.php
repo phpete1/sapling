@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Route;
-
-Route::get('/', fn (): Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View => view('welcome'));
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| App-wide web routes go here. Modules register their own routes from their
+| service providers. The home page (/) is owned by the VerseJournal module,
+| which redirects it to /verses.
+|
+*/

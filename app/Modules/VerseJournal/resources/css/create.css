@@ -1,0 +1,9 @@
+/* create.blade.php: the form to add a verse. */
+
+.create-form {
+    @apply mt-6 space-y-5 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6;
+}
+
+.create-form__actions {
+    @apply pt-1;
+}

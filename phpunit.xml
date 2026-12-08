@@ -7,17 +7,25 @@
     <testsuites>
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
+            <directory>app/Modules/*/Tests/Unit</directory>
         </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
+            <directory>app/Modules/*/Tests/Feature</directory>
         </testsuite>
     </testsuites>
     <source>
         <include>
             <directory>app</directory>
         </include>
+        <!-- Blade templates run as compiled copies in storage/, so coverage can never reach the originals. -->
+        <exclude>
+            <directory suffix=".blade.php">app</directory>
+            <directory>app/Modules/*/Tests</directory>
+        </exclude>
     </source>
     <php>
+        <ini name="memory_limit" value="2G"/>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>

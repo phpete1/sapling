@@ -1,0 +1,79 @@
+/*
+ * layout.blade.php: the page shell, plus the shared pieces every page uses
+ * (page heading, buttons, links, the ESV mark), since the layout wraps them all.
+ * Light mode only.
+ */
+
+.page {
+    @apply min-h-screen bg-stone-50 font-sans text-stone-800 antialiased scheme-light;
+}
+
+.site-header {
+    @apply sticky top-0 z-10 border-b border-stone-200 bg-white/90 backdrop-blur;
+}
+
+.site-header__inner {
+    @apply mx-auto flex max-w-2xl items-center justify-between gap-4 px-4 py-3 sm:px-6;
+}
+
+.site-header__brand {
+    @apply flex items-center gap-2 text-lg font-semibold tracking-tight text-stone-900;
+}
+
+.site-header__logo {
+    @apply text-xl;
+}
+
+.site-header__action {
+    @apply rounded-full bg-emerald-700 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700;
+}
+
+.page__main {
+    @apply mx-auto max-w-2xl px-4 pt-6 pb-12 sm:px-6 sm:pt-10;
+}
+
+.flash {
+    @apply mx-auto mt-4 max-w-2xl px-4 sm:px-6;
+}
+
+.flash__message {
+    @apply rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900;
+}
+
+.flash__message--warning {
+    @apply border-amber-200 bg-amber-50 text-amber-900;
+}
+
+/* Shared by every page */
+
+.page-title {
+    @apply text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl;
+}
+
+.page-intro {
+    @apply mt-2 text-stone-600;
+}
+
+.button {
+    @apply inline-flex w-full items-center justify-center rounded-xl px-5 py-3 text-base font-medium shadow-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 sm:w-auto;
+}
+
+.button--primary {
+    @apply bg-emerald-700 text-white hover:bg-emerald-800 focus-visible:outline-emerald-700;
+}
+
+.button--secondary {
+    @apply border border-stone-300 bg-white text-stone-800 hover:bg-stone-100 focus-visible:outline-stone-500;
+}
+
+.button--danger {
+    @apply border border-red-200 bg-white text-red-700 hover:bg-red-50 focus-visible:outline-red-600;
+}
+
+.back-link {
+    @apply mt-8 inline-flex items-center gap-1 text-sm font-medium text-stone-600 hover:text-stone-900;
+}
+
+.esv-mark {
+    @apply text-sm font-semibold whitespace-nowrap text-emerald-700 not-italic underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900;
+}

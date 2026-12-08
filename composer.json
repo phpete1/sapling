@@ -63,7 +63,7 @@
             "pint --parallel --test"
         ],
         "test:type-coverage": "pest --type-coverage --min=100",
-        "test:types": "phpstan analyse --memory-limit=1G",
+        "test:types": "phpstan analyse --memory-limit=2G",
         "test:unit": "pest --parallel --coverage --exactly=100",
         "test": [
             "@test:lint",

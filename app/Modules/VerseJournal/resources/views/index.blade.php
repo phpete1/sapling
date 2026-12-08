@@ -1,15 +1,15 @@
 @extends('verse-journal::layout')
 
-@section('title', 'Saved verses')
+@section('title', __('verse-journal::views.index.title'))
 
 @section('content')
-    <h1 class="page-title">Saved verses</h1>
+    <h1 class="page-title">{{ __('verse-journal::views.index.title') }}</h1>
 
     @if ($verses->isEmpty())
         <div class="empty-state">
-            <p class="empty-state__title">No verses saved yet.</p>
-            <p class="empty-state__body">Add a book, chapter and verse to start your journal.</p>
-            <a class="button button--primary" href="{{ route('verses.create') }}">Add your first verse</a>
+            <p class="empty-state__title">{{ __('verse-journal::views.index.empty_title') }}</p>
+            <p class="empty-state__body">{{ __('verse-journal::views.index.empty_body') }}</p>
+            <a class="button button--primary" href="{{ route('verses.create') }}">{{ __('verse-journal::views.index.add_first') }}</a>
         </div>
     @else
         <div class="verse-list">
@@ -20,7 +20,7 @@
                         <p class="verse-card__missing">{{ __('verse-journal::messages.text_missing') }}</p>
                     @else
                         <blockquote class="verse-card__text">
-                            <p>{{ $verse->text }} (<a class="esv-mark" href="https://www.esv.org">ESV</a>)</p>
+                            <p>{{ $verse->text }} (<a class="esv-mark" href="https://www.esv.org">{{ __('verse-journal::views.esv.label') }}</a>)</p>
                         </blockquote>
                     @endif
                 </article>

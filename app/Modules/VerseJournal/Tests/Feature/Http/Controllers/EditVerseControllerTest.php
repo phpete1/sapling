@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\Lang;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Models\Verse;
 
 beforeEach(function (): void {
     $this->withoutVite();
-    config(['esv.copyright' => 'ESV copyright notice.']);
+    __('verse-journal::messages.text_missing');
+    Lang::addLines(['messages.esv_copyright' => 'ESV copyright notice.'], 'en', 'verse-journal');
 });
 
 it('shows a form filled with the saved reference, plus the current ESV text and notice', function (): void {

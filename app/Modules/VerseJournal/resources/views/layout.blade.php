@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="color-scheme" content="light">
 
-        <title>@yield('title') · Verse Journal</title>
+        <title>@yield('title') · {{ __('verse-journal::views.layout.brand') }}</title>
 
         @vite('app/Modules/VerseJournal/resources/css/verse-journal.css')
     </head>
@@ -14,9 +14,9 @@
             <div class="site-header__inner">
                 <a class="site-header__brand" href="{{ route('verses.index') }}">
                     <span class="site-header__logo" aria-hidden="true">🌱</span>
-                    Verse Journal
+                    {{ __('verse-journal::views.layout.brand') }}
                 </a>
-                <a class="site-header__action" href="{{ route('verses.create') }}">Add verse</a>
+                <a class="site-header__action" href="{{ route('verses.create') }}">{{ __('verse-journal::views.layout.add_verse') }}</a>
             </div>
         </header>
 

@@ -15,35 +15,43 @@ final class DeleteVerseCommand extends Command
      * @var string
      */
     public $signature = 'verse:delete
-        {id : The ID of the saved verse}
-        {--force : Delete without asking for confirmation}';
+        {id : %1$s}
+        {--force : %2$s}';
 
-    /**
-     * @var string
-     */
-    public $description = 'Delete a saved verse';
+    public function __construct()
+    {
+        $this->signature = sprintf(
+            $this->signature,
+            (string) __('verse-journal::commands.arguments.id'),
+            (string) __('verse-journal::commands.delete.force'),
+        );
+
+        parent::__construct();
+
+        $this->setDescription((string) __('verse-journal::commands.delete.description'));
+    }
 
     public function handle(VerseByIdQuery $verseById, DestroyVerseAction $destroyVerse): int
     {
         try {
             $verse = $verseById->handle((int) $this->argument('id'));
         } catch (ModelNotFoundException) {
-            $this->error('No verse found with that ID.');
+            $this->error((string) __('verse-journal::commands.not_found'));
 
             return self::FAILURE;
         }
 
-        $reference = $verse->book->reference($verse->chapter, $verse->verse);
+        $reference = sprintf('%s %d:%d', $verse->book->label(), $verse->chapter, $verse->verse);
 
-        if (! $this->option('force') && ! $this->confirm(sprintf('Delete %s?', $reference))) {
-            $this->info('Nothing deleted.');
+        if (! $this->option('force') && ! $this->confirm((string) __('verse-journal::commands.delete.confirm', ['reference' => $reference]))) {
+            $this->info((string) __('verse-journal::commands.delete.cancelled'));
 
             return self::SUCCESS;
         }
 
         $destroyVerse->handle($verse);
 
-        $this->info(sprintf('Deleted %s.', $reference));
+        $this->info((string) __('verse-journal::commands.delete.deleted', ['reference' => $reference]));
 
         return self::SUCCESS;
     }

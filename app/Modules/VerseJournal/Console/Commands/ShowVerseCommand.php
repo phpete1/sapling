@@ -13,34 +13,40 @@ final class ShowVerseCommand extends Command
     /**
      * @var string
      */
-    public $signature = 'verse:show {id : The ID of the saved verse}';
+    public $signature = 'verse:show {id : %s}';
 
-    /**
-     * @var string
-     */
-    public $description = 'Show a saved verse';
+    public function __construct()
+    {
+        $this->signature = sprintf($this->signature, (string) __('verse-journal::commands.arguments.id'));
+
+        parent::__construct();
+
+        $this->setDescription((string) __('verse-journal::commands.show.description'));
+    }
 
     public function handle(VerseByIdQuery $verseById): int
     {
         try {
             $verse = $verseById->handle((int) $this->argument('id'));
         } catch (ModelNotFoundException) {
-            $this->error('No verse found with that ID.');
+            $this->error((string) __('verse-journal::commands.not_found'));
 
             return self::FAILURE;
         }
 
+        $reference = sprintf('%s %d:%d', $verse->book->label(), $verse->chapter, $verse->verse);
+
         if ($verse->text === null) {
-            $this->info($verse->book->reference($verse->chapter, $verse->verse));
+            $this->info($reference);
             $this->warn(__('verse-journal::messages.text_missing'));
 
             return self::SUCCESS;
         }
 
-        $this->info($verse->book->reference($verse->chapter, $verse->verse).' (ESV)');
+        $this->info((string) __('verse-journal::commands.show.reference', ['reference' => $reference]));
         $this->line($verse->text);
         $this->newLine();
-        $this->line(config()->string('esv.copyright'));
+        $this->line((string) __('verse-journal::messages.esv_copyright'));
 
         return self::SUCCESS;
     }

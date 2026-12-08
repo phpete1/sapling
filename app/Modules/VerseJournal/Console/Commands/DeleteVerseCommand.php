@@ -16,7 +16,7 @@ final class DeleteVerseCommand extends Command
      * @var string
      */
     #[Override]
-    protected $signature = 'verse:delete
+    public $signature = 'verse:delete
         {id : The ID of the saved verse}
         {--force : Delete without asking for confirmation}';
 
@@ -24,7 +24,7 @@ final class DeleteVerseCommand extends Command
      * @var string
      */
     #[Override]
-    protected $description = 'Delete a saved verse';
+    public $description = 'Delete a saved verse';
 
     public function handle(VerseByIdQuery $verseById, DestroyVerseAction $destroyVerse): int
     {

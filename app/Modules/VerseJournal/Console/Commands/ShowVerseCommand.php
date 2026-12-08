@@ -15,13 +15,13 @@ final class ShowVerseCommand extends Command
      * @var string
      */
     #[Override]
-    protected $signature = 'verse:show {id : The ID of the saved verse}';
+    public $signature = 'verse:show {id : The ID of the saved verse}';
 
     /**
      * @var string
      */
     #[Override]
-    protected $description = 'Show a saved verse';
+    public $description = 'Show a saved verse';
 
     public function handle(VerseByIdQuery $verseById): int
     {

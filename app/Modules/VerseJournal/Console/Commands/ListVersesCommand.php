@@ -15,13 +15,13 @@ final class ListVersesCommand extends Command
      * @var string
      */
     #[Override]
-    protected $signature = 'verse:list';
+    public $signature = 'verse:list';
 
     /**
      * @var string
      */
     #[Override]
-    protected $description = 'List saved verses in Bible order';
+    public $description = 'List saved verses in Bible order';
 
     public function handle(SavedVersesQuery $savedVerses): int
     {

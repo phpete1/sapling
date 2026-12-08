@@ -18,7 +18,7 @@ final class UpdateVerseCommand extends Command
      * @var string
      */
     #[Override]
-    protected $signature = 'verse:update
+    public $signature = 'verse:update
         {id : The ID of the saved verse}
         {book : The book, for example "John" or "1 Corinthians"}
         {chapter : The chapter number}
@@ -28,7 +28,7 @@ final class UpdateVerseCommand extends Command
      * @var string
      */
     #[Override]
-    protected $description = 'Change a saved verse, refetching its text if the reference changes';
+    public $description = 'Change a saved verse, refetching its text if the reference changes';
 
     public function handle(VerseByIdQuery $verseById, UpdateVerseAction $updateVerse): int
     {

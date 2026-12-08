@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\Lang;
 use Modules\VerseJournal\Enums\Book;
 
 test('the canon has 66 books and 1,189 chapters', function (): void {
@@ -11,9 +12,10 @@ test('the canon has 66 books and 1,189 chapters', function (): void {
         ->and($books->sum(fn (Book $book): int => $book->chapterCount()))->toBe(1189);
 });
 
-test('each book has its position, name, abbreviation and chapter count', function (Book $book, string $label, string $shortLabel, int $chapterCount, int $position): void {
+test('each book has its position, name, ESV name, abbreviation and chapter count', function (Book $book, string $label, string $shortLabel, int $chapterCount, int $position): void {
     expect($book->value)->toBe($position)
         ->and($book->label())->toBe($label)
+        ->and($book->esvName())->toBe($label)
         ->and($book->shortLabel())->toBe($shortLabel)
         ->and($book->chapterCount())->toBe($chapterCount);
 })->with([
@@ -100,4 +102,12 @@ test('no book is found for a name that does not match exactly', function (string
 
 test('a reference is the book name, chapter and verse', function (): void {
     expect(Book::FirstCorinthians->reference(13, 4))->toBe('1 Corinthians 13:4');
+});
+
+test('a reference uses the English book name whatever the app locale', function (): void {
+    Lang::addLines(['books.labels.John' => 'Johannes'], 'de', 'verse-journal');
+    app()->setLocale('de');
+
+    expect(Book::John->label())->toBe('Johannes')
+        ->and(Book::John->reference(3, 16))->toBe('John 3:16');
 });

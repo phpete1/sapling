@@ -11,5 +11,3 @@
 ```php
 'key' => env('ESV_KEY', null),
 ```
-
-- List every env key used in config in `.env.example`.

@@ -33,7 +33,7 @@ abstract class EsvIntegration
 ### Config
 
 - Each service has its own config file, named after it, for example `config/esv.php`. Never use `config/services.php`.
-- Keys and URLs come from `.env`, with defaults that follow the Config guideline. Add every key to `.env.example` too, without real secret values.
+- Keys and URLs come from `.env`, with defaults that follow the Config guideline. Add them to `.env.example` too, without real secret values.
 - Timeout and retries are set in the service's config file, not in `.env`. The base class reads them from there.
 
 ```php

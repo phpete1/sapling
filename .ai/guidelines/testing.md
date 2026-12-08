@@ -1,6 +1,6 @@
 ## Testing
 
-- Controllers and form requests get their own test files, both as feature tests:
+- Controllers and form requests (where a route has one) get their own test files, both as feature tests:
   - controller tests cover controller behaviour
   - request tests cover authorization and validation
 - Everything else (actions, queries, builders, rulesets, rule classes, integrations, enums, models) gets its own unit tests.

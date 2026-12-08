@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Http\Requests\StoreVerseRequest;
 
 it('lets every visitor through', function (): void {
@@ -19,7 +20,7 @@ it('requires a book, chapter and verse', function (): void {
 });
 
 it('rejects a reference that is not in the Bible', function (array $input, string $field, string $message): void {
-    $response = $this->post(route('verses.store'), [...['book' => 'John', 'chapter' => '3', 'verse' => '16'], ...$input]);
+    $response = $this->post(route('verses.store'), [...['book' => Book::John->value, 'chapter' => '3', 'verse' => '16'], ...$input]);
 
     $response->assertSessionHasErrors([$field => $message]);
 })->with([

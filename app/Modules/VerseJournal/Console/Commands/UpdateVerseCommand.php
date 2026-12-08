@@ -48,7 +48,7 @@ final class UpdateVerseCommand extends Command
         }
 
         $validator = validator(
-            $this->arguments(),
+            [...$this->arguments(), 'book' => $this->bookPosition()],
             resolve(UpdateVerseRuleset::class)->handle(),
         );
 
@@ -63,7 +63,7 @@ final class UpdateVerseCommand extends Command
         $validated = $validator->safe();
 
         $updateVerse->handle($verse, [
-            'book' => Book::from($validated->string('book')->toString()),
+            'book' => Book::from($validated->integer('book')),
             'chapter' => $validated->integer('chapter'),
             'verse' => $validated->integer('verse'),
         ]);
@@ -77,5 +77,15 @@ final class UpdateVerseCommand extends Command
         $this->info(__('verse-journal::messages.updated'));
 
         return self::SUCCESS;
+    }
+
+    /**
+     * The command takes the book's name, for example "John", so validate its
+     * position. Anything that isn't a book name, including a number such as
+     * "43", becomes 0, which no book has, so it fails as an unknown book.
+     */
+    private function bookPosition(): int
+    {
+        return Book::tryFromLabel((string) $this->argument('book'))->value ?? 0;
     }
 }

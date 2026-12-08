@@ -5,77 +5,87 @@ declare(strict_types=1);
 namespace Modules\VerseJournal\Enums;
 
 /**
- * The 66 books of the Protestant canon. Cases are declared in Bible order,
- * which position() relies on.
+ * The 66 books of the Protestant canon. Each value is the book's place in the
+ * Bible, from 1 (Genesis) to 66 (Revelation), so sorting by value gives Bible
+ * order.
  */
-enum Book: string
+enum Book: int
 {
-    case Genesis = 'Genesis';
-    case Exodus = 'Exodus';
-    case Leviticus = 'Leviticus';
-    case Numbers = 'Numbers';
-    case Deuteronomy = 'Deuteronomy';
-    case Joshua = 'Joshua';
-    case Judges = 'Judges';
-    case Ruth = 'Ruth';
-    case FirstSamuel = '1 Samuel';
-    case SecondSamuel = '2 Samuel';
-    case FirstKings = '1 Kings';
-    case SecondKings = '2 Kings';
-    case FirstChronicles = '1 Chronicles';
-    case SecondChronicles = '2 Chronicles';
-    case Ezra = 'Ezra';
-    case Nehemiah = 'Nehemiah';
-    case Esther = 'Esther';
-    case Job = 'Job';
-    case Psalms = 'Psalms';
-    case Proverbs = 'Proverbs';
-    case Ecclesiastes = 'Ecclesiastes';
-    case SongOfSolomon = 'Song of Solomon';
-    case Isaiah = 'Isaiah';
-    case Jeremiah = 'Jeremiah';
-    case Lamentations = 'Lamentations';
-    case Ezekiel = 'Ezekiel';
-    case Daniel = 'Daniel';
-    case Hosea = 'Hosea';
-    case Joel = 'Joel';
-    case Amos = 'Amos';
-    case Obadiah = 'Obadiah';
-    case Jonah = 'Jonah';
-    case Micah = 'Micah';
-    case Nahum = 'Nahum';
-    case Habakkuk = 'Habakkuk';
-    case Zephaniah = 'Zephaniah';
-    case Haggai = 'Haggai';
-    case Zechariah = 'Zechariah';
-    case Malachi = 'Malachi';
-    case Matthew = 'Matthew';
-    case Mark = 'Mark';
-    case Luke = 'Luke';
-    case John = 'John';
-    case Acts = 'Acts';
-    case Romans = 'Romans';
-    case FirstCorinthians = '1 Corinthians';
-    case SecondCorinthians = '2 Corinthians';
-    case Galatians = 'Galatians';
-    case Ephesians = 'Ephesians';
-    case Philippians = 'Philippians';
-    case Colossians = 'Colossians';
-    case FirstThessalonians = '1 Thessalonians';
-    case SecondThessalonians = '2 Thessalonians';
-    case FirstTimothy = '1 Timothy';
-    case SecondTimothy = '2 Timothy';
-    case Titus = 'Titus';
-    case Philemon = 'Philemon';
-    case Hebrews = 'Hebrews';
-    case James = 'James';
-    case FirstPeter = '1 Peter';
-    case SecondPeter = '2 Peter';
-    case FirstJohn = '1 John';
-    case SecondJohn = '2 John';
-    case ThirdJohn = '3 John';
-    case Jude = 'Jude';
-    case Revelation = 'Revelation';
+    case Genesis = 1;
+    case Exodus = 2;
+    case Leviticus = 3;
+    case Numbers = 4;
+    case Deuteronomy = 5;
+    case Joshua = 6;
+    case Judges = 7;
+    case Ruth = 8;
+    case FirstSamuel = 9;
+    case SecondSamuel = 10;
+    case FirstKings = 11;
+    case SecondKings = 12;
+    case FirstChronicles = 13;
+    case SecondChronicles = 14;
+    case Ezra = 15;
+    case Nehemiah = 16;
+    case Esther = 17;
+    case Job = 18;
+    case Psalms = 19;
+    case Proverbs = 20;
+    case Ecclesiastes = 21;
+    case SongOfSolomon = 22;
+    case Isaiah = 23;
+    case Jeremiah = 24;
+    case Lamentations = 25;
+    case Ezekiel = 26;
+    case Daniel = 27;
+    case Hosea = 28;
+    case Joel = 29;
+    case Amos = 30;
+    case Obadiah = 31;
+    case Jonah = 32;
+    case Micah = 33;
+    case Nahum = 34;
+    case Habakkuk = 35;
+    case Zephaniah = 36;
+    case Haggai = 37;
+    case Zechariah = 38;
+    case Malachi = 39;
+    case Matthew = 40;
+    case Mark = 41;
+    case Luke = 42;
+    case John = 43;
+    case Acts = 44;
+    case Romans = 45;
+    case FirstCorinthians = 46;
+    case SecondCorinthians = 47;
+    case Galatians = 48;
+    case Ephesians = 49;
+    case Philippians = 50;
+    case Colossians = 51;
+    case FirstThessalonians = 52;
+    case SecondThessalonians = 53;
+    case FirstTimothy = 54;
+    case SecondTimothy = 55;
+    case Titus = 56;
+    case Philemon = 57;
+    case Hebrews = 58;
+    case James = 59;
+    case FirstPeter = 60;
+    case SecondPeter = 61;
+    case FirstJohn = 62;
+    case SecondJohn = 63;
+    case ThirdJohn = 64;
+    case Jude = 65;
+    case Revelation = 66;
+
+    /**
+     * The book whose full name matches exactly, for example "1 Corinthians",
+     * or null when none does.
+     */
+    public static function tryFromLabel(string $label): ?self
+    {
+        return array_find(self::cases(), fn (self $book): bool => $book->label() === $label);
+    }
 
     /**
      * The full book name, for example "1 Corinthians".
@@ -169,18 +179,10 @@ enum Book: string
     }
 
     /**
-     * The book's place in the Bible, from 1 (Genesis) to 66 (Revelation).
-     */
-    public function position(): int
-    {
-        return (int) array_search($this, self::cases(), true) + 1;
-    }
-
-    /**
      * A passage reference the ESV API understands, for example "John 3:16".
      */
     public function reference(int $chapter, int $verse): string
     {
-        return sprintf('%s %d:%d', $this->value, $chapter, $verse);
+        return sprintf('%s %d:%d', $this->label(), $chapter, $verse);
     }
 }

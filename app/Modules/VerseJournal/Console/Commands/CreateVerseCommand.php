@@ -36,7 +36,7 @@ final class CreateVerseCommand extends Command
     public function handle(CreateVerseAction $createVerse): int
     {
         $validator = validator(
-            $this->arguments(),
+            [...$this->arguments(), 'book' => $this->bookPosition()],
             resolve(CreateVerseRuleset::class)->handle(),
         );
 
@@ -51,7 +51,7 @@ final class CreateVerseCommand extends Command
         $validated = $validator->safe();
 
         $verse = $createVerse->handle([
-            'book' => Book::from($validated->string('book')->toString()),
+            'book' => Book::from($validated->integer('book')),
             'chapter' => $validated->integer('chapter'),
             'verse' => $validated->integer('verse'),
         ]);
@@ -65,5 +65,15 @@ final class CreateVerseCommand extends Command
         $this->info(__('verse-journal::messages.saved'));
 
         return self::SUCCESS;
+    }
+
+    /**
+     * The command takes the book's name, for example "John", so validate its
+     * position. Anything that isn't a book name, including a number such as
+     * "43", becomes 0, which no book has, so it fails as an unknown book.
+     */
+    private function bookPosition(): int
+    {
+        return Book::tryFromLabel((string) $this->argument('book'))->value ?? 0;
     }
 }

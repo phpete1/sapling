@@ -33,7 +33,8 @@ final class ChapterExistsInBookRule implements DataAwareRule, ValidationRule
 
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        $book = is_string($this->data['book'] ?? null) ? Book::tryFrom($this->data['book']) : null;
+        $bookValue = filter_var($this->data['book'] ?? null, FILTER_VALIDATE_INT);
+        $book = $bookValue === false ? null : Book::tryFrom($bookValue);
         $chapter = filter_var($value, FILTER_VALIDATE_INT);
 
         if (! $book instanceof Book || $chapter === false || $chapter <= $book->chapterCount()) {

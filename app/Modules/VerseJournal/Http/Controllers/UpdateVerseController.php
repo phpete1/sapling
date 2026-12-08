@@ -17,7 +17,7 @@ final class UpdateVerseController
         $verse = $verseById->handle($id);
 
         $updateVerse->handle($verse, [
-            'book' => Book::from($request->string('book')->toString()),
+            'book' => Book::from($request->integer('book')),
             'chapter' => $request->integer('chapter'),
             'verse' => $request->integer('verse'),
         ]);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
+use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Models\Verse;
 
 beforeEach(function (): void {
@@ -18,7 +19,7 @@ it('fetches the verse from the ESV API and saves it', function (): void {
         ->assertSuccessful();
 
     Http::assertSent(fn (Request $request): bool => $request['q'] === '1 Corinthians 13:4');
-    $this->assertDatabaseHas('verses', ['book' => '1 Corinthians', 'chapter' => 13, 'verse' => 4, 'text' => 'Love is patient and kind']);
+    $this->assertDatabaseHas('verses', ['book' => Book::FirstCorinthians->value, 'chapter' => 13, 'verse' => 4, 'text' => 'Love is patient and kind']);
 });
 
 it('prints every validation error and saves nothing', function (): void {
@@ -31,6 +32,17 @@ it('prints every validation error and saves nothing', function (): void {
     expect(Verse::query()->count())->toBe(0);
 });
 
+it('only accepts the book by name', function (string $book): void {
+    $this->artisan('verse:create', ['book' => $book, 'chapter' => '3', 'verse' => '16'])
+        ->expectsOutput("That book doesn't exist.")
+        ->assertFailed();
+
+    expect(Verse::query()->count())->toBe(0);
+})->with([
+    'its position' => ['43'],
+    'its abbreviation' => ['Matt'],
+]);
+
 it('still saves the verse without text, and warns why, when no ESV API key is set', function (): void {
     config(['esv.key' => '']);
 
@@ -39,5 +51,5 @@ it('still saves the verse without text, and warns why, when no ESV API key is se
         ->doesntExpectOutput('Verse saved.')
         ->assertSuccessful();
 
-    $this->assertDatabaseHas('verses', ['book' => 'John', 'chapter' => 3, 'verse' => 16, 'text' => null]);
+    $this->assertDatabaseHas('verses', ['book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => null]);
 });

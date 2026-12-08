@@ -21,7 +21,7 @@ it('fetches the verse text from the ESV API and saves it, trimmed', function ():
     expect($verse->text)->toBe('For God so loved the world');
     Http::assertSent(fn (Request $request): bool => $request['q'] === 'John 3:16');
     $this->assertDatabaseHas('verses', [
-        'book' => 'John',
+        'book' => Book::John->value,
         'chapter' => 3,
         'verse' => 16,
         'text' => 'For God so loved the world',
@@ -54,7 +54,7 @@ it('still saves the verse, without text, when no ESV API key is set', function (
 
     expect($verse->text)->toBeNull();
     Http::assertNothingSent();
-    $this->assertDatabaseHas('verses', ['book' => 'John', 'chapter' => 3, 'verse' => 16, 'text' => null]);
+    $this->assertDatabaseHas('verses', ['book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => null]);
 })->with([
     'empty key' => [''],
     'unset key' => [null],

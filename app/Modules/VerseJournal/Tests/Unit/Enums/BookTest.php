@@ -11,12 +11,11 @@ test('the canon has 66 books and 1,189 chapters', function (): void {
         ->and($books->sum(fn (Book $book): int => $book->chapterCount()))->toBe(1189);
 });
 
-test('each book has its name, abbreviation, chapter count and position', function (Book $book, string $label, string $shortLabel, int $chapterCount, int $position): void {
-    expect($book->value)->toBe($label)
+test('each book has its position, name, abbreviation and chapter count', function (Book $book, string $label, string $shortLabel, int $chapterCount, int $position): void {
+    expect($book->value)->toBe($position)
         ->and($book->label())->toBe($label)
         ->and($book->shortLabel())->toBe($shortLabel)
-        ->and($book->chapterCount())->toBe($chapterCount)
-        ->and($book->position())->toBe($position);
+        ->and($book->chapterCount())->toBe($chapterCount);
 })->with([
     'Genesis' => [Book::Genesis, 'Genesis', 'Gen', 50, 1],
     'Exodus' => [Book::Exodus, 'Exodus', 'Exod', 40, 2],
@@ -84,6 +83,19 @@ test('each book has its name, abbreviation, chapter count and position', functio
     '3 John' => [Book::ThirdJohn, '3 John', '3 John', 1, 64],
     'Jude' => [Book::Jude, 'Jude', 'Jude', 1, 65],
     'Revelation' => [Book::Revelation, 'Revelation', 'Rev', 22, 66],
+]);
+
+test('a book can be found by its full name', function (): void {
+    expect(Book::tryFromLabel('1 Corinthians'))->toBe(Book::FirstCorinthians)
+        ->and(Book::tryFromLabel('John'))->toBe(Book::John);
+});
+
+test('no book is found for a name that does not match exactly', function (string $label): void {
+    expect(Book::tryFromLabel($label))->toBeNull();
+})->with([
+    'an unknown book' => ['Hezekiah'],
+    'an abbreviation' => ['Matt'],
+    'a position' => ['43'],
 ]);
 
 test('a reference is the book name, chapter and verse', function (): void {

@@ -12,7 +12,8 @@ return new class() extends Migration
     {
         Schema::create('verses', function (Blueprint $table): void {
             $table->id();
-            $table->string('book');
+            // The book's position in the Bible, from 1 (Genesis) to 66 (Revelation).
+            $table->unsignedSmallInteger('book');
             $table->unsignedSmallInteger('chapter');
             $table->unsignedSmallInteger('verse');
             // Null until the text is fetched from the ESV API, for example

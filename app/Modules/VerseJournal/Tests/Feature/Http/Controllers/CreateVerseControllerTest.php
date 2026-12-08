@@ -11,7 +11,7 @@ it('shows a form to choose any book, chapter and verse', function (): void {
 
     $response->assertOk()
         ->assertSee('action="'.route('verses.store').'"', false)
-        ->assertSeeInOrder(['value="Genesis" >Genesis</option>', 'value="Revelation" >Revelation</option>'], false)
+        ->assertSeeInOrder(['value="1" >Genesis</option>', 'value="66" >Revelation</option>'], false)
         ->assertSee('name="chapter"', false)
         ->assertSee('name="verse"', false);
 });

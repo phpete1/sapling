@@ -13,7 +13,7 @@
     <select class="field__control" id="book" name="book" required>
         <option value="">{{ __('verse-journal::views.fields.choose_book') }}</option>
         @foreach ($books as $book)
-            <option value="{{ $book->value }}" @selected(old('book', $selectedBook) === $book->value)>{{ $book->label() }}</option>
+            <option value="{{ $book->value }}" @selected((int) old('book', $selectedBook) === $book->value)>{{ $book->label() }}</option>
         @endforeach
     </select>
 </div>

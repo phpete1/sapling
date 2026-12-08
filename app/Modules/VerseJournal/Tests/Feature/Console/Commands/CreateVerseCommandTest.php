@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Lang;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Models\Verse;
 
@@ -20,6 +21,18 @@ it('fetches the verse from the ESV API and saves it', function (): void {
 
     Http::assertSent(fn (Request $request): bool => $request['q'] === '1 Corinthians 13:4');
     $this->assertDatabaseHas('verses', ['book' => Book::FirstCorinthians->value, 'chapter' => 13, 'verse' => 4, 'text' => 'Love is patient and kind']);
+});
+
+it('takes the book by its English name in any case, whatever the app locale', function (): void {
+    Lang::addLines(['books.labels.John' => 'Johannes'], 'de', 'verse-journal');
+    app()->setLocale('de');
+    Http::fake(['api.esv.org/v3/passage/text/*' => Http::response(['passages' => ["For God so loved\n"]])]);
+
+    $this->artisan('verse:create', ['book' => 'Johannes', 'chapter' => '3', 'verse' => '16'])->assertFailed();
+    $this->artisan('verse:create', ['book' => 'john', 'chapter' => '3', 'verse' => '16'])->assertSuccessful();
+
+    Http::assertSent(fn (Request $request): bool => $request['q'] === 'John 3:16');
+    $this->assertDatabaseHas('verses', ['book' => Book::John->value, 'chapter' => 3, 'verse' => 16]);
 });
 
 it('prints every validation error and saves nothing', function (): void {

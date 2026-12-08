@@ -79,12 +79,15 @@ enum Book: int
     case Revelation = 66;
 
     /**
-     * The book whose full name matches exactly, for example "1 Corinthians",
-     * or null when none does.
+     * The book whose English ESV name matches, ignoring case, for example
+     * "1 Corinthians" or "john", or null when none does. It never depends on
+     * the app locale.
      */
-    public static function tryFromLabel(string $label): ?self
+    public static function tryFromEsvName(string $name): ?self
     {
-        return array_find(self::cases(), fn (self $book): bool => $book->label() === $label);
+        $name = mb_strtolower($name);
+
+        return array_find(self::cases(), fn (self $book): bool => mb_strtolower($book->esvName()) === $name);
     }
 
     /**

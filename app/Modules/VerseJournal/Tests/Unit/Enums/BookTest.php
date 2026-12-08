@@ -87,13 +87,25 @@ test('each book has its position, name, ESV name, abbreviation and chapter count
     'Revelation' => [Book::Revelation, 'Revelation', 'Rev', 22, 66],
 ]);
 
-test('a book can be found by its full name', function (): void {
-    expect(Book::tryFromLabel('1 Corinthians'))->toBe(Book::FirstCorinthians)
-        ->and(Book::tryFromLabel('John'))->toBe(Book::John);
+test('a book can be found by its English name in any case', function (string $name, Book $book): void {
+    expect(Book::tryFromEsvName($name))->toBe($book);
+})->with([
+    '1 Corinthians' => ['1 Corinthians', Book::FirstCorinthians],
+    'John' => ['John', Book::John],
+    'lower case' => ['john', Book::John],
+    'upper case' => ['SONG OF SOLOMON', Book::SongOfSolomon],
+]);
+
+test('a book is found by its English name whatever the app locale', function (): void {
+    Lang::addLines(['books.labels.John' => 'Johannes'], 'de', 'verse-journal');
+    app()->setLocale('de');
+
+    expect(Book::tryFromEsvName('John'))->toBe(Book::John)
+        ->and(Book::tryFromEsvName('Johannes'))->toBeNull();
 });
 
-test('no book is found for a name that does not match exactly', function (string $label): void {
-    expect(Book::tryFromLabel($label))->toBeNull();
+test('no book is found for a name that does not match', function (string $name): void {
+    expect(Book::tryFromEsvName($name))->toBeNull();
 })->with([
     'an unknown book' => ['Hezekiah'],
     'an abbreviation' => ['Matt'],

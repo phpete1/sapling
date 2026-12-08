@@ -80,12 +80,13 @@ final class UpdateVerseCommand extends Command
     }
 
     /**
-     * The command takes the book's name, for example "John", so validate its
-     * position. Anything that isn't a book name, including a number such as
-     * "43", becomes 0, which no book has, so it fails as an unknown book.
+     * The command takes the book's English name in any case, for example
+     * "John" or "john", whatever the app locale, so validate its position.
+     * Anything that isn't a book name, including a number such as "43",
+     * becomes 0, which no book has, so it fails as an unknown book.
      */
     private function bookPosition(): int
     {
-        return Book::tryFromLabel((string) $this->argument('book'))->value ?? 0;
+        return Book::tryFromEsvName((string) $this->argument('book'))->value ?? 0;
     }
 }

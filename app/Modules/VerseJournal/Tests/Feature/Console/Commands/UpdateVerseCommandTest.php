@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Lang;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Models\Verse;
 
@@ -21,6 +22,19 @@ it('saves the new reference with refetched text', function (): void {
 
     Http::assertSent(fn (Request $request): bool => $request['q'] === 'Romans 8:28');
     $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::Romans->value, 'chapter' => 8, 'verse' => 28, 'text' => 'And we know']);
+});
+
+it('takes the book by its English name in any case, whatever the app locale', function (): void {
+    Lang::addLines(['books.labels.Romans' => 'Römer'], 'de', 'verse-journal');
+    app()->setLocale('de');
+    $verse = Verse::factory()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16, 'text' => 'Old text']);
+    Http::fake(['api.esv.org/v3/passage/text/*' => Http::response(['passages' => ["And we know\n"]])]);
+
+    $this->artisan('verse:update', ['id' => $verse->id, 'book' => 'Römer', 'chapter' => '8', 'verse' => '28'])->assertFailed();
+    $this->artisan('verse:update', ['id' => $verse->id, 'book' => 'ROMANS', 'chapter' => '8', 'verse' => '28'])->assertSuccessful();
+
+    Http::assertSent(fn (Request $request): bool => $request['q'] === 'Romans 8:28');
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::Romans->value, 'chapter' => 8, 'verse' => 28]);
 });
 
 it('prints the validation errors and leaves the verse unchanged', function (): void {

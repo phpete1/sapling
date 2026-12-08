@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use Composer\Autoload\ClassLoader;
+use Illuminate\Contracts\Validation\DataAwareRule;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Contracts\Validation\ValidatorAwareRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Http;
 use Symfony\Component\Finder\Finder;
@@ -176,6 +178,53 @@ test('classes have no protected properties, except abstract classes', function (
     }
 
     expect($violations)->toBeEmpty('These properties must be public or private, not protected: '.implode(', ', $violations));
+});
+
+/**
+ * Every class in the stateless type folders (actions, queries, rulesets, rule
+ * classes and integrations) that can be readonly. A class can't be readonly
+ * when it extends a class that isn't readonly, other than one of these classes
+ * (which must be readonly itself), or when it implements a framework
+ * interface that writes to it after it's created, such as DataAwareRule.
+ *
+ * @return list<class-string>
+ */
+function statelessClasses(): array
+{
+    $classes = [
+        ...typeClasses('Actions'),
+        ...typeClasses('Queries'),
+        ...typeClasses('Rulesets'),
+        ...typeClasses('Rules'),
+        ...typeClasses('Integrations'),
+    ];
+
+    $settableInterfaces = [DataAwareRule::class, ValidatorAwareRule::class];
+
+    return array_values(array_filter($classes, function (string $class) use ($classes, $settableInterfaces): bool {
+        $reflection = new ReflectionClass($class);
+        $parent = $reflection->getParentClass();
+
+        $extendsMutableClass = $parent !== false
+            && ! $parent->isReadOnly()
+            && ! in_array($parent->getName(), $classes, true);
+
+        $isWrittenToByFramework = array_any(
+            $settableInterfaces,
+            fn (string $interface): bool => $reflection->implementsInterface($interface),
+        );
+
+        return ! $extendsMutableClass && ! $isWrittenToByFramework;
+    }));
+}
+
+test('stateless classes are readonly', function (): void {
+    $violations = array_values(array_filter(
+        statelessClasses(),
+        fn (string $class): bool => ! new ReflectionClass($class)->isReadOnly(),
+    ));
+
+    expect($violations)->toBeEmpty('These classes must be readonly: '.implode(', ', $violations));
 });
 
 arch('rule classes implement ValidationRule')

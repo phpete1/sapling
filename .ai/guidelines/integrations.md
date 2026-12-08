@@ -14,11 +14,11 @@ An integration is a class that calls one endpoint of an external API.
 
 - Each service has one abstract base class, named after the service, then `Integration`, for example `EsvIntegration`. It sits next to the endpoint classes.
 - The base class sets up the HTTP client in a protected `client()` method: base URL, API key, timeout and retries.
-- Concrete integration classes are `final` and extend their service's base class.
+- The base class is `abstract readonly`. Concrete integration classes are `final readonly` and extend their service's base class. PHP requires a `readonly` class and its parent to match, so they must both be `readonly`. See the General guideline.
 - The protected `client()` method is allowed because the base class is abstract. Abstract classes are the one exception to the no-`protected` rule (see the General guideline). They're also ignored by the strict arch preset, which bans abstract classes and requires `final`. See the Architecture Tests guideline.
 
 ```php
-abstract class EsvIntegration
+abstract readonly class EsvIntegration
 {
     protected function client(): PendingRequest
     {
@@ -52,7 +52,7 @@ return [
 - Leave everything else, such as empty results or custom exceptions, to the developer. Don't add handling for it unless asked.
 
 ```php
-final class FetchEsvPassageIntegration extends EsvIntegration
+final readonly class FetchEsvPassageIntegration extends EsvIntegration
 {
     /**
      * @return array<array-key, mixed>

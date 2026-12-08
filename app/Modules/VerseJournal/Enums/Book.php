@@ -104,6 +104,82 @@ enum Book: int
     }
 
     /**
+     * The book's fixed English name as the ESV API expects it, for example
+     * "1 Corinthians". Unlike label(), it never changes with the app locale.
+     */
+    public function esvName(): string
+    {
+        return match ($this) {
+            self::Genesis => 'Genesis',
+            self::Exodus => 'Exodus',
+            self::Leviticus => 'Leviticus',
+            self::Numbers => 'Numbers',
+            self::Deuteronomy => 'Deuteronomy',
+            self::Joshua => 'Joshua',
+            self::Judges => 'Judges',
+            self::Ruth => 'Ruth',
+            self::FirstSamuel => '1 Samuel',
+            self::SecondSamuel => '2 Samuel',
+            self::FirstKings => '1 Kings',
+            self::SecondKings => '2 Kings',
+            self::FirstChronicles => '1 Chronicles',
+            self::SecondChronicles => '2 Chronicles',
+            self::Ezra => 'Ezra',
+            self::Nehemiah => 'Nehemiah',
+            self::Esther => 'Esther',
+            self::Job => 'Job',
+            self::Psalms => 'Psalms',
+            self::Proverbs => 'Proverbs',
+            self::Ecclesiastes => 'Ecclesiastes',
+            self::SongOfSolomon => 'Song of Solomon',
+            self::Isaiah => 'Isaiah',
+            self::Jeremiah => 'Jeremiah',
+            self::Lamentations => 'Lamentations',
+            self::Ezekiel => 'Ezekiel',
+            self::Daniel => 'Daniel',
+            self::Hosea => 'Hosea',
+            self::Joel => 'Joel',
+            self::Amos => 'Amos',
+            self::Obadiah => 'Obadiah',
+            self::Jonah => 'Jonah',
+            self::Micah => 'Micah',
+            self::Nahum => 'Nahum',
+            self::Habakkuk => 'Habakkuk',
+            self::Zephaniah => 'Zephaniah',
+            self::Haggai => 'Haggai',
+            self::Zechariah => 'Zechariah',
+            self::Malachi => 'Malachi',
+            self::Matthew => 'Matthew',
+            self::Mark => 'Mark',
+            self::Luke => 'Luke',
+            self::John => 'John',
+            self::Acts => 'Acts',
+            self::Romans => 'Romans',
+            self::FirstCorinthians => '1 Corinthians',
+            self::SecondCorinthians => '2 Corinthians',
+            self::Galatians => 'Galatians',
+            self::Ephesians => 'Ephesians',
+            self::Philippians => 'Philippians',
+            self::Colossians => 'Colossians',
+            self::FirstThessalonians => '1 Thessalonians',
+            self::SecondThessalonians => '2 Thessalonians',
+            self::FirstTimothy => '1 Timothy',
+            self::SecondTimothy => '2 Timothy',
+            self::Titus => 'Titus',
+            self::Philemon => 'Philemon',
+            self::Hebrews => 'Hebrews',
+            self::James => 'James',
+            self::FirstPeter => '1 Peter',
+            self::SecondPeter => '2 Peter',
+            self::FirstJohn => '1 John',
+            self::SecondJohn => '2 John',
+            self::ThirdJohn => '3 John',
+            self::Jude => 'Jude',
+            self::Revelation => 'Revelation',
+        };
+    }
+
+    /**
      * How many chapters the book has.
      */
     public function chapterCount(): int
@@ -183,6 +259,6 @@ enum Book: int
      */
     public function reference(int $chapter, int $verse): string
     {
-        return sprintf('%s %d:%d', $this->label(), $chapter, $verse);
+        return sprintf('%s %d:%d', $this->esvName(), $chapter, $verse);
     }
 }

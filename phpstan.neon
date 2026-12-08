@@ -11,5 +11,8 @@ parameters:
         - database/
         - routes/
 
+    excludePaths:
+        - app/Modules/*/Tests/*
+
     level: max
 

@@ -7,9 +7,11 @@
     <testsuites>
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
+            <directory>app/Modules/*/Tests/Unit</directory>
         </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
+            <directory>app/Modules/*/Tests/Feature</directory>
         </testsuite>
     </testsuites>
     <source>
@@ -19,6 +21,7 @@
         <!-- Blade templates run as compiled copies in storage/, so coverage can never reach the originals. -->
         <exclude>
             <directory suffix=".blade.php">app</directory>
+            <directory>app/Modules/*/Tests</directory>
         </exclude>
     </source>
     <php>

@@ -7,7 +7,7 @@ namespace Modules\VerseJournal\Integrations;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 
-abstract class EsvIntegration
+abstract readonly class EsvIntegration
 {
     protected function client(): PendingRequest
     {

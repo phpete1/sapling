@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\VerseJournal\Integrations;
 
-final class FetchEsvPassageIntegration extends EsvIntegration
+final readonly class FetchEsvPassageIntegration extends EsvIntegration
 {
     /**
      * Fetch the plain text of a passage, without references, verse numbers,

@@ -8,7 +8,7 @@ use Illuminate\Validation\Rule;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Rules\ChapterExistsInBookRule;
 
-final class UpdateVerseRuleset
+final readonly class UpdateVerseRuleset
 {
     /**
      * @return array<string, array<int, mixed>>

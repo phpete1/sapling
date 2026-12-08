@@ -7,7 +7,7 @@ namespace Modules\VerseJournal\Queries;
 use Illuminate\Database\Eloquent\Collection;
 use Modules\VerseJournal\Models\Verse;
 
-final class SavedVersesQuery
+final readonly class SavedVersesQuery
 {
     /**
      * Every saved verse, in Bible order, then by chapter, then by verse.

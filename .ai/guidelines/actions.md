@@ -2,6 +2,7 @@
 
 - Naming: verb, then resource, then `Action`, for example `CreateUserAction`. The class name matches the file name.
 - Location: `app/Actions/{Resource}/`.
+- Actions are `final readonly`. See the General guideline.
 - One public method, `handle()`.
 - `handle()` returns `void` by default, unless told otherwise.
 - An action does one thing only. To build a bigger operation, call other actions from inside it.

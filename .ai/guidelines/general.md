@@ -10,6 +10,11 @@ These are default conventions for this project. Follow them unless the user says
   - This includes members that override framework defaults, such as a model's `$fillable` and `casts()`, a factory's `$model`, or a command's `$signature` and `$description`. PHP lets an overriding member widen its visibility, so make them `public`.
   - Abstract classes are the one exception. They may use `protected` for members meant only for their child classes, such as an integration's shared `client()` method.
   - Arch tests enforce this.
+- Stateless classes are always `final readonly`: actions, queries, rulesets, rule classes and integrations. An integration's abstract service base class is `abstract readonly`.
+  - Exception: a class can't be `readonly` if it extends a class that isn't `readonly`, or if a parent class or framework interface writes to its properties after it's created. For example, a rule class implementing `DataAwareRule` can't be `readonly`, because Laravel hands it data through `setData()`.
+  - So classes that extend framework classes with mutable state are never `readonly`: builders, models, form requests, commands and controllers.
+  - Rector's `ReadOnlyClassRector` only makes a class `readonly` when it has promoted or declared properties, so write stateless classes as `readonly` from the start.
+  - Arch tests enforce this.
 - Every class lives in a folder for its resource inside its type folder, even when it's the only file there:
   - `app/Actions/User/CreateUserAction.php`
   - `app/Queries/User/ActiveUsersQuery.php`

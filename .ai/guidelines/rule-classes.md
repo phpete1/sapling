@@ -10,9 +10,11 @@
   - General checks, and every rule class in an app without modules, go in `app/Rules/` (the `App\Rules` namespace). This folder has no resource subfolders.
 - Other modules can import and use a module's rule class directly. It doesn't need to be registered or merged anywhere.
 - Every class in `App\Rules` and in a module's `Rules` namespace must implement `ValidationRule`. An arch test enforces this.
+- Rule classes are `final readonly`. See the General guideline.
+  - Exception: a rule class that implements `DataAwareRule` or `ValidatorAwareRule` is just `final`, because Laravel writes to it after it's created, through `setData()` or `setValidator()`. The arch test skips these.
 
 ```php
-final class PostSlugExistsRule implements ValidationRule
+final readonly class PostSlugExistsRule implements ValidationRule
 {
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {

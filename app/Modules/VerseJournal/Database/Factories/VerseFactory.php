@@ -34,7 +34,7 @@ final class VerseFactory extends Factory
     }
 
     /**
-     * A verse saved while no ESV API key was set, so its text was never fetched.
+     * A verse whose text was never fetched, such as one saved before the ESV API key became required.
      */
     public function withoutText(): self
     {

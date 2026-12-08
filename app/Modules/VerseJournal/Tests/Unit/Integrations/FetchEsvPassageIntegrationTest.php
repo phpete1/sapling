@@ -48,3 +48,16 @@ it('throws when the API responds with an error', function (): void {
 
     resolve(FetchEsvPassageIntegration::class)->handle('John 3:16');
 })->throws(RequestException::class);
+
+it('throws without calling the API when no API key is set', function (?string $key): void {
+    config(['esv.key' => $key]);
+    Http::fake();
+
+    expect(fn () => resolve(FetchEsvPassageIntegration::class)->handle('John 3:16'))
+        ->toThrow(RuntimeException::class, 'The ESV API key is not set. Set ESV_KEY in .env.');
+
+    Http::assertNothingSent();
+})->with([
+    'empty key' => [''],
+    'unset key' => [null],
+]);

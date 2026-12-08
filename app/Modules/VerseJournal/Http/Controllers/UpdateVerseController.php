@@ -22,10 +22,6 @@ final class UpdateVerseController
             'verse' => $request->integer('verse'),
         ]);
 
-        if ($verse->text === null) {
-            return to_route('verses.show', $id)->with('warning', __('verse-journal::messages.saved_without_text'));
-        }
-
         return to_route('verses.show', $id)->with('status', __('verse-journal::messages.updated'));
     }
 }

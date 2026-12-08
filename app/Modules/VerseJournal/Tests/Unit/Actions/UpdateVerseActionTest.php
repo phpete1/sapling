@@ -51,18 +51,19 @@ it('leaves the verse unchanged when the ESV API fails', function (): void {
     $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => 'Saved text']);
 });
 
-it('clears the old text instead of fetching when the reference changes with no ESV API key set', function (): void {
+it('leaves the verse unchanged when the reference changes with no ESV API key set', function (): void {
     config(['esv.key' => '']);
     $verse = Verse::factory()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16, 'text' => 'For God so loved the world']);
-    Http::fake(['api.esv.org/*' => Http::response(['passages' => ['And we know']])]);
+    Http::fake();
 
-    resolve(UpdateVerseAction::class)->handle($verse, ['book' => Book::Romans, 'chapter' => 8, 'verse' => 28]);
+    expect(fn () => resolve(UpdateVerseAction::class)->handle($verse, ['book' => Book::Romans, 'chapter' => 8, 'verse' => 28]))
+        ->toThrow(RuntimeException::class);
 
     Http::assertNothingSent();
-    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::Romans->value, 'chapter' => 8, 'verse' => 28, 'text' => null]);
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => 'For God so loved the world']);
 });
 
-it('fills in missing text on re-save once an ESV API key is set, even with the same reference', function (): void {
+it('fills in missing text on re-save, even with the same reference', function (): void {
     $verse = Verse::factory()->withoutText()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16]);
     Http::fake(['api.esv.org/v3/passage/text/*' => Http::response(['passages' => ["For God so loved the world\n"]])]);
 
@@ -72,12 +73,13 @@ it('fills in missing text on re-save once an ESV API key is set, even with the s
     $this->assertDatabaseHas('verses', ['id' => $verse->id, 'text' => 'For God so loved the world']);
 });
 
-it('leaves missing text missing on re-save while no ESV API key is set', function (): void {
+it('throws instead of re-saving missing text while no ESV API key is set', function (): void {
     config(['esv.key' => '']);
     $verse = Verse::factory()->withoutText()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16]);
-    Http::fake(['api.esv.org/*' => Http::response(['passages' => ['For God so loved the world']])]);
+    Http::fake();
 
-    resolve(UpdateVerseAction::class)->handle($verse, ['book' => Book::John, 'chapter' => 3, 'verse' => 16]);
+    expect(fn () => resolve(UpdateVerseAction::class)->handle($verse, ['book' => Book::John, 'chapter' => 3, 'verse' => 16]))
+        ->toThrow(RuntimeException::class);
 
     Http::assertNothingSent();
     $this->assertDatabaseHas('verses', ['id' => $verse->id, 'text' => null]);

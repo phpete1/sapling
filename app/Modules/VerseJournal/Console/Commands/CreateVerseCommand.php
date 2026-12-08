@@ -47,17 +47,11 @@ final class CreateVerseCommand extends Command
 
         $validated = $validator->safe();
 
-        $verse = $createVerse->handle([
+        $createVerse->handle([
             'book' => Book::from($validated->integer('book')),
             'chapter' => $validated->integer('chapter'),
             'verse' => $validated->integer('verse'),
         ]);
-
-        if ($verse->text === null) {
-            $this->warn(__('verse-journal::messages.saved_without_text'));
-
-            return self::SUCCESS;
-        }
 
         $this->info(__('verse-journal::messages.saved'));
 

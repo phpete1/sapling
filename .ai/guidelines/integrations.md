@@ -22,6 +22,10 @@ abstract readonly class EsvIntegration
 {
     protected function client(): PendingRequest
     {
+        if (blank(config('esv.key'))) {
+            throw new RuntimeException('The ESV API key is not set. Set ESV_KEY in .env.');
+        }
+
         return Http::baseUrl(config()->string('esv.url'))
             ->withToken(config()->string('esv.key'), 'Token')
             ->timeout(config()->integer('esv.timeout'))
@@ -49,6 +53,8 @@ return [
 
 - Return the raw response data, for example `->json()`. No DTOs.
 - Call `->throw()` on the response, so an HTTP failure raises Laravel's `RequestException`.
+- Integrations check their own required config, such as API keys, and throw an exception if it's missing. Put the check in the base class's `client()` method, so every endpoint class gets it. Never return empty data or skip the call instead.
+- Actions never check integration config themselves. An action calls the integration and lets its exception stop the operation, so nothing is saved without the data the integration was meant to provide. Call the integration before any database write.
 - Leave everything else, such as empty results or custom exceptions, to the developer. Don't add handling for it unless asked.
 
 ```php
@@ -77,6 +83,7 @@ final readonly class FetchEsvPassageIntegration extends EsvIntegration
 - `Http::preventStrayRequests()` is on for every test in `tests/Pest.php`, so no test can reach a real API. Never turn it off.
 - Test each integration with `Http::fake()`. Set the config values the base class reads in the test, and check both the returned data and the request that was sent.
 - Cover the failure path: fake an error status and expect `RequestException`.
+- Cover missing config: unset each required value, such as the API key, and expect the exception, with no request sent.
 
 ```php
 it('returns the raw response data', function (): void {

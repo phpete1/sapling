@@ -67,16 +67,14 @@ it('fails for a verse that does not exist', function (): void {
         ->assertFailed();
 });
 
-it('saves the new reference without text, and warns why, when no ESV API key is set', function (): void {
+it('fails and leaves the verse unchanged when no ESV API key is set', function (): void {
     config(['esv.key' => '']);
     $verse = Verse::factory()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16, 'text' => 'Old text']);
 
-    $this->artisan('verse:update', ['id' => $verse->id, 'book' => 'Romans', 'chapter' => '8', 'verse' => '28'])
-        ->expectsOutput("Verse saved, but its text wasn't pulled because no ESV API key is set.")
-        ->doesntExpectOutput('Verse updated.')
-        ->assertSuccessful();
+    expect(fn () => $this->artisan('verse:update', ['id' => $verse->id, 'book' => 'Romans', 'chapter' => '8', 'verse' => '28'])->run())
+        ->toThrow(RuntimeException::class);
 
-    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::Romans->value, 'chapter' => 8, 'verse' => 28, 'text' => null]);
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => 'Old text']);
 });
 
 it('describes itself and its arguments from the lang file', function (): void {

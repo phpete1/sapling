@@ -35,14 +35,12 @@ it('returns 404 for a verse that does not exist', function (): void {
     $this->put(route('verses.update', 999), ['book' => Book::John->value, 'chapter' => '3', 'verse' => '16'])->assertNotFound();
 });
 
-it('saves the new reference without text, and says why, when no ESV API key is set', function (): void {
+it('fails and leaves the verse unchanged when no ESV API key is set', function (): void {
     config(['esv.key' => '']);
     $verse = Verse::factory()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16, 'text' => 'Old text']);
 
     $response = $this->put(route('verses.update', $verse->id), ['book' => Book::Romans->value, 'chapter' => '8', 'verse' => '28']);
 
-    $response->assertRedirectToRoute('verses.show', $verse->id)
-        ->assertSessionHas('warning', "Verse saved, but its text wasn't pulled because no ESV API key is set.")
-        ->assertSessionMissing('status');
-    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::Romans->value, 'chapter' => 8, 'verse' => 28, 'text' => null]);
+    $response->assertInternalServerError();
+    $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => 'Old text']);
 });

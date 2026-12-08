@@ -64,12 +64,6 @@ final class UpdateVerseCommand extends Command
             'verse' => $validated->integer('verse'),
         ]);
 
-        if ($verse->text === null) {
-            $this->warn(__('verse-journal::messages.saved_without_text'));
-
-            return self::SUCCESS;
-        }
-
         $this->info(__('verse-journal::messages.updated'));
 
         return self::SUCCESS;

@@ -57,15 +57,13 @@ it('only accepts the book by name', function (string $book): void {
     'its abbreviation' => ['Matt'],
 ]);
 
-it('still saves the verse without text, and warns why, when no ESV API key is set', function (): void {
+it('fails and saves nothing when no ESV API key is set', function (): void {
     config(['esv.key' => '']);
 
-    $this->artisan('verse:create', ['book' => 'John', 'chapter' => '3', 'verse' => '16'])
-        ->expectsOutput("Verse saved, but its text wasn't pulled because no ESV API key is set.")
-        ->doesntExpectOutput('Verse saved.')
-        ->assertSuccessful();
+    expect(fn () => $this->artisan('verse:create', ['book' => 'John', 'chapter' => '3', 'verse' => '16'])->run())
+        ->toThrow(RuntimeException::class);
 
-    $this->assertDatabaseHas('verses', ['book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => null]);
+    expect(Verse::query()->count())->toBe(0);
 });
 
 it('describes itself and its arguments from the lang file', function (): void {

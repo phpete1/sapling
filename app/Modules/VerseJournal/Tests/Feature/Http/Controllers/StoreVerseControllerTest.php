@@ -33,13 +33,11 @@ it('saves nothing and calls no API when the input is invalid', function (): void
     expect(Verse::query()->count())->toBe(0);
 });
 
-it('still saves the verse without text, and says why, when no ESV API key is set', function (): void {
+it('fails and saves nothing when no ESV API key is set', function (): void {
     config(['esv.key' => '']);
 
     $response = $this->post(route('verses.store'), ['book' => Book::John->value, 'chapter' => '3', 'verse' => '16']);
 
-    $response->assertRedirectToRoute('verses.index')
-        ->assertSessionHas('warning', "Verse saved, but its text wasn't pulled because no ESV API key is set.")
-        ->assertSessionMissing('status');
-    $this->assertDatabaseHas('verses', ['book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => null]);
+    $response->assertInternalServerError();
+    expect(Verse::query()->count())->toBe(0);
 });

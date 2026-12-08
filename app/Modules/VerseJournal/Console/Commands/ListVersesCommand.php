@@ -42,7 +42,7 @@ final class ListVersesCommand extends Command
         );
 
         $this->newLine();
-        $this->line((string) __('verse-journal::messages.esv_copyright'));
+        $this->line(config()->string('esv.copyright'));
 
         return self::SUCCESS;
     }

@@ -2,14 +2,12 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Lang;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Models\Verse;
 
 beforeEach(function (): void {
     $this->withoutVite();
-    __('verse-journal::messages.text_missing');
-    Lang::addLines(['messages.esv_copyright' => 'ESV copyright notice.'], 'en', 'verse-journal');
+    config(['esv.copyright' => 'ESV copyright notice.']);
 });
 
 it('lists saved verses in Bible order with their text marked as ESV', function (): void {

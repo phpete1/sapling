@@ -15,6 +15,7 @@ final class EditVerseController
         return view('verse-journal::edit', [
             'verse' => $verseById->handle($id),
             'books' => Book::cases(),
+            'copyright' => config()->string('esv.copyright'),
         ]);
     }
 }

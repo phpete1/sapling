@@ -4,5 +4,5 @@
             'link' => '<a class="esv-notice__link" href="https://www.esv.org">'.__('verse-journal::views.esv.label').'</a>',
         ]) !!}
     </p>
-    <p>{{ __('verse-journal::messages.esv_copyright') }}</p>
+    <p>{{ $copyright }}</p>
 </footer>

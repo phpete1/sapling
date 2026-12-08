@@ -46,7 +46,7 @@ final class ShowVerseCommand extends Command
         $this->info((string) __('verse-journal::commands.show.reference', ['reference' => $reference]));
         $this->line($verse->text);
         $this->newLine();
-        $this->line((string) __('verse-journal::messages.esv_copyright'));
+        $this->line(config()->string('esv.copyright'));
 
         return self::SUCCESS;
     }

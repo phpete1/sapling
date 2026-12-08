@@ -13,6 +13,7 @@ final class IndexVerseController
     {
         return view('verse-journal::index', [
             'verses' => $savedVerses->handle(),
+            'copyright' => config()->string('esv.copyright'),
         ]);
     }
 }

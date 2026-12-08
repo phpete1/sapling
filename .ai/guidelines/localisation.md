@@ -4,4 +4,5 @@
 - App-wide strings live in the root `lang/` folder.
 - Module strings live in the module's own `lang` folder, for example `app/Modules/VerseJournal/lang/`. The module's service provider loads them with `loadTranslationsFrom`, and references them with the module's namespace, for example `__('verse-journal::messages.deleted')`. Removing a module removes its strings with it.
 - In a non-modular app, everything goes in the root `lang/` folder.
+- Exception: third-party legal or licensing text that must stay word for word, such as the ESV copyright notice, lives in config, not in lang files, for example `config('esv.copyright')`. A lang file invites translation, and the licence may forbid that. Controllers pass it to their views as a variable.
 - Group keys into files by purpose, such as `messages.php` and `commands.php`. Don't create one language file per class.

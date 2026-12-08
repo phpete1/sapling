@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPublicMethodParameterRector;
+use Rector\DeadCode\Rector\MethodCall\RemoveNullArgOnNullDefaultParamRector;
 use Rector\Php85\Rector\Property\AddOverrideAttributeToOverriddenPropertiesRector;
 
 return RectorConfig::configure()
@@ -31,5 +32,10 @@ return RectorConfig::configure()
         RemoveUnusedPublicMethodParameterRector::class => [
             __DIR__.'/app/Http/Controllers/*',
             __DIR__.'/app/Modules/*/Http/Controllers/*',
+        ],
+        // Config requires every env() call to declare its default, including null.
+        RemoveNullArgOnNullDefaultParamRector::class => [
+            __DIR__.'/config/*',
+            __DIR__.'/app/Modules/*/config/*',
         ],
     ]);

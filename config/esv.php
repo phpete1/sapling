@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'url' => env('ESV_URL'),
+    'url' => env('ESV_URL', 'https://api.esv.org/v3'),
 
     'key' => env('ESV_KEY'),
 

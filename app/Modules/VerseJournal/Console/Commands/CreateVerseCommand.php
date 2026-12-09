@@ -6,6 +6,7 @@ namespace Modules\VerseJournal\Console\Commands;
 
 use Illuminate\Console\Command;
 use Modules\VerseJournal\Actions\CreateVerseAction;
+use Modules\VerseJournal\Data\CreateVerseData;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Rulesets\CreateVerseRuleset;
 use Symfony\Component\Console\Input\InputArgument;
@@ -45,13 +46,7 @@ final class CreateVerseCommand extends Command
             return self::FAILURE;
         }
 
-        $validated = $validator->safe();
-
-        $createVerse->handle([
-            'book' => Book::from($validated->integer('book')),
-            'chapter' => $validated->integer('chapter'),
-            'verse' => $validated->integer('verse'),
-        ]);
+        $createVerse->handle(CreateVerseData::fromArray($validator->validated()));
 
         $this->info(__('verse-journal::messages.saved'));
 

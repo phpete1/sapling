@@ -23,7 +23,7 @@
 
 ### Optional fields and defaults
 
-- An optional field is a nullable property that defaults to `null`. Mark its key as optional in the array shape, for example `notes?: string|null`.
+- An optional field is a nullable property that defaults to `null`. Say in the `fromArray()` docblock that its key is optional.
 - A non-nullable field may only have a default when that default is a real business rule, for example `isPublic` defaulting to `false`.
 - Put the default on the constructor parameter, so it lives in one place, and not in the database as well.
 - Never use a default to hide data that should be required. Validation catches missing required data.
@@ -37,7 +37,10 @@
 - `fromArray()` covers validated input, because `validated()` returns an array. Don't add a separate `fromValidated()`.
 - Only add a `from*` or `to*` method when something actually uses it. For example, add `fromModel()` only once something needs it.
 - No business logic and no other methods.
-- Every `from*` method does all the casting, and documents its input with a PHPStan array shape.
+- Every `from*` method does all the casting. Callers hand over the raw validated array with no casting of their own, so a form request, a command and an API endpoint all pass the array in the same way.
+- `fromArray()` takes `array<array-key, mixed>`, because that's what `validated()` returns. A sealed array shape doesn't work there: PHPStan can't prove that `validated()` matches it. Document the keys it expects in the docblock instead.
+- Cast with `fluent($attributes)` and its typed methods, such as `integer()`, `string()`, `boolean()` and `date()`. Never use `(int)` casts or `@var` overrides on `mixed`.
+- For a required enum, use `Book::from($input->integer('book'))`. `enum()` can return `null`, so PHPStan rejects it for a non-nullable property. Keep `enum()` for nullable enum properties.
 
 ```php
 final readonly class CreateVerseData
@@ -51,16 +54,21 @@ final readonly class CreateVerseData
     ) {}
 
     /**
-     * @param  array{book: int|string, chapter: int|string, verse: int|string, notes?: string|null, is_public?: bool|int|string}  $attributes
+     * Takes the raw validated input, with the keys book, chapter and verse,
+     * and optionally notes and is_public.
+     *
+     * @param  array<array-key, mixed>  $attributes
      */
     public static function fromArray(array $attributes): self
     {
+        $input = fluent($attributes);
+
         return new self(...[
-            'book' => Book::from((int) $attributes['book']),
-            'chapter' => (int) $attributes['chapter'],
-            'verse' => (int) $attributes['verse'],
-            ...array_key_exists('notes', $attributes) ? ['notes' => $attributes['notes']] : [],
-            ...array_key_exists('is_public', $attributes) ? ['isPublic' => (bool) $attributes['is_public']] : [],
+            'book' => Book::from($input->integer('book')),
+            'chapter' => $input->integer('chapter'),
+            'verse' => $input->integer('verse'),
+            ...$input->has('notes') ? ['notes' => $input->string('notes')->toString()] : [],
+            ...$input->has('is_public') ? ['isPublic' => $input->boolean('is_public')] : [],
         ]);
     }
 
@@ -86,10 +94,12 @@ final readonly class CreateVerseData
 - Don't convert it back to an array before passing it in. The action calls `toArray()` itself if it needs an array.
 - Single values stay as plain types, for example `int $id`.
 
-Build it from validated input in a controller or command, and hand it to the action:
+Build it from validated input and hand it to the action. A controller goes through the form request's `toData()`, and a command calls `fromArray()` with its own validated array:
 
 ```php
-resolve(CreateVerseAction::class)->handle(CreateVerseData::fromArray($request->validated()));
+$createVerse->handle($request->toData());
+
+$createVerse->handle(CreateVerseData::fromArray($validator->validated()));
 ```
 
 ### Enforcement

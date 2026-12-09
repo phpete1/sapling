@@ -6,7 +6,6 @@ namespace Modules\VerseJournal\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
 use Modules\VerseJournal\Actions\UpdateVerseAction;
-use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Http\Requests\UpdateVerseRequest;
 use Modules\VerseJournal\Queries\VerseByIdQuery;
 
@@ -16,11 +15,7 @@ final class UpdateVerseController
     {
         $verse = $verseById->handle($id);
 
-        $updateVerse->handle($verse, [
-            'book' => Book::from($request->integer('book')),
-            'chapter' => $request->integer('chapter'),
-            'verse' => $request->integer('verse'),
-        ]);
+        $updateVerse->handle($verse, $request->toData());
 
         return to_route('verses.show', $id)->with('status', __('verse-journal::messages.updated'));
     }

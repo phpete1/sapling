@@ -7,6 +7,7 @@ namespace Modules\VerseJournal\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Modules\VerseJournal\Actions\UpdateVerseAction;
+use Modules\VerseJournal\Data\UpdateVerseData;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Queries\VerseByIdQuery;
 use Modules\VerseJournal\Rulesets\UpdateVerseRuleset;
@@ -56,13 +57,7 @@ final class UpdateVerseCommand extends Command
             return self::FAILURE;
         }
 
-        $validated = $validator->safe();
-
-        $updateVerse->handle($verse, [
-            'book' => Book::from($validated->integer('book')),
-            'chapter' => $validated->integer('chapter'),
-            'verse' => $validated->integer('verse'),
-        ]);
+        $updateVerse->handle($verse, UpdateVerseData::fromArray($validator->validated()));
 
         $this->info(__('verse-journal::messages.updated'));
 

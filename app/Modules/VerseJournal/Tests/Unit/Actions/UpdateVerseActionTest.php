@@ -6,6 +6,7 @@ use Illuminate\Http\Client\Request;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 use Modules\VerseJournal\Actions\UpdateVerseAction;
+use Modules\VerseJournal\Data\UpdateVerseData;
 use Modules\VerseJournal\Enums\Book;
 use Modules\VerseJournal\Models\Verse;
 
@@ -17,7 +18,7 @@ it('refetches the text when any part of the reference changes', function (Book $
     $verse = Verse::factory()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16, 'text' => 'Old text']);
     Http::fake(['api.esv.org/v3/passage/text/*' => Http::response(['passages' => ["New text\n"]])]);
 
-    resolve(UpdateVerseAction::class)->handle($verse, ['book' => $book, 'chapter' => $chapter, 'verse' => $verseNumber]);
+    resolve(UpdateVerseAction::class)->handle($verse, new UpdateVerseData(book: $book, chapter: $chapter, verse: $verseNumber));
 
     Http::assertSent(fn (Request $request): bool => $request['q'] === $reference);
     $this->assertDatabaseHas('verses', [
@@ -36,7 +37,7 @@ it('refetches the text when any part of the reference changes', function (Book $
 it('keeps the saved text and skips the API when the reference is unchanged', function (): void {
     $verse = Verse::factory()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16, 'text' => 'Saved text']);
 
-    resolve(UpdateVerseAction::class)->handle($verse, ['book' => Book::John, 'chapter' => 3, 'verse' => 16]);
+    resolve(UpdateVerseAction::class)->handle($verse, new UpdateVerseData(book: Book::John, chapter: 3, verse: 16));
 
     $this->assertDatabaseHas('verses', ['id' => $verse->id, 'text' => 'Saved text']);
 });
@@ -45,7 +46,7 @@ it('leaves the verse unchanged when the ESV API fails', function (): void {
     $verse = Verse::factory()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16, 'text' => 'Saved text']);
     Http::fake(['api.esv.org/v3/passage/text/*' => Http::response(status: 500)]);
 
-    expect(fn () => resolve(UpdateVerseAction::class)->handle($verse, ['book' => Book::Romans, 'chapter' => 8, 'verse' => 28]))
+    expect(fn () => resolve(UpdateVerseAction::class)->handle($verse, new UpdateVerseData(book: Book::Romans, chapter: 8, verse: 28)))
         ->toThrow(RequestException::class);
 
     $this->assertDatabaseHas('verses', ['id' => $verse->id, 'book' => Book::John->value, 'chapter' => 3, 'verse' => 16, 'text' => 'Saved text']);
@@ -56,7 +57,7 @@ it('leaves the verse unchanged when the reference changes with no ESV API key se
     $verse = Verse::factory()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16, 'text' => 'For God so loved the world']);
     Http::fake();
 
-    expect(fn () => resolve(UpdateVerseAction::class)->handle($verse, ['book' => Book::Romans, 'chapter' => 8, 'verse' => 28]))
+    expect(fn () => resolve(UpdateVerseAction::class)->handle($verse, new UpdateVerseData(book: Book::Romans, chapter: 8, verse: 28)))
         ->toThrow(RuntimeException::class);
 
     Http::assertNothingSent();
@@ -67,7 +68,7 @@ it('fills in missing text on re-save, even with the same reference', function ()
     $verse = Verse::factory()->withoutText()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16]);
     Http::fake(['api.esv.org/v3/passage/text/*' => Http::response(['passages' => ["For God so loved the world\n"]])]);
 
-    resolve(UpdateVerseAction::class)->handle($verse, ['book' => Book::John, 'chapter' => 3, 'verse' => 16]);
+    resolve(UpdateVerseAction::class)->handle($verse, new UpdateVerseData(book: Book::John, chapter: 3, verse: 16));
 
     Http::assertSent(fn (Request $request): bool => $request['q'] === 'John 3:16');
     $this->assertDatabaseHas('verses', ['id' => $verse->id, 'text' => 'For God so loved the world']);
@@ -78,7 +79,7 @@ it('throws instead of re-saving missing text while no ESV API key is set', funct
     $verse = Verse::factory()->withoutText()->create(['book' => Book::John, 'chapter' => 3, 'verse' => 16]);
     Http::fake();
 
-    expect(fn () => resolve(UpdateVerseAction::class)->handle($verse, ['book' => Book::John, 'chapter' => 3, 'verse' => 16]))
+    expect(fn () => resolve(UpdateVerseAction::class)->handle($verse, new UpdateVerseData(book: Book::John, chapter: 3, verse: 16)))
         ->toThrow(RuntimeException::class);
 
     Http::assertNothingSent();

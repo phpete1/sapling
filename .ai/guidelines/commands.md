@@ -15,6 +15,16 @@ All tooling runs with a fixed 2G memory limit. Never use `-1`, so real memory le
 - PHPStan: `--memory-limit=2G` in the `test:types` composer script, and `memory_limit: "2G"` on the GrumPHP `phpstan` task.
 - Rector: `->withMemoryLimit('2G')` in `rector.php`. This covers the composer scripts, GrumPHP and Rector's parallel workers. Don't use `php -d memory_limit=2G`, because Rector's binary sets the limit to `-1` on startup and overrides it.
 
+### Input in Artisan commands
+
+- Validate input with the same ruleset the matching form request uses, for example `validator($input, resolve(CreateVerseRuleset::class)->handle())`.
+- After validating, build the Data class from the validated array with `XData::fromArray()` and pass it straight to the action. The command does no casting of its own.
+- Single values, such as an `(int) $this->argument('id')` ID, stay as they are.
+
+```php
+$createVerse->handle(CreateVerseData::fromArray($validator->validated()));
+```
+
 ### Translating Artisan commands
 
 - `$signature` is a plain public string with just the command name, arguments and options, and no help text, for example `'verse:delete {id} {--force}'`.

@@ -227,6 +227,12 @@ test('stateless classes are readonly', function (): void {
     expect($violations)->toBeEmpty('These classes must be readonly: '.implode(', ', $violations));
 });
 
+arch('data classes are final, readonly and have the Data suffix')
+    ->expect(array_values(typeNamespaces('Data')))
+    ->toBeFinal()
+    ->toBeReadonly()
+    ->toHaveSuffix('Data');
+
 arch('sprintf is not used in the app or its modules')
     ->expect('sprintf')
     ->not->toBeUsedIn(['App', 'Modules']);

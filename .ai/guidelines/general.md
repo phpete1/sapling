@@ -15,11 +15,13 @@ These are default conventions for this project. Follow them unless the user says
   - So classes that extend framework classes with mutable state are never `readonly`: builders, models, form requests, commands and controllers.
   - Rector's `ReadOnlyClassRector` only makes a class `readonly` when it has promoted or declared properties, so write stateless classes as `readonly` from the start.
   - Arch tests enforce this.
+- Data classes are always `final readonly` too. See the Data Classes guideline.
 - Every class lives in a folder for its resource inside its type folder, even when it's the only file there:
   - `app/Actions/User/CreateUserAction.php`
   - `app/Queries/User/ActiveUsersQuery.php`
   - `app/Integrations/Esv/FetchEsvPassageIntegration.php` (the service is the resource)
   - `app/Rulesets/User/CreateUserRuleset.php`
+  - `app/Data/User/CreateUserData.php`
   - `app/Http/Controllers/User/UserController.php`
   - `app/Http/Requests/User/StoreUserRequest.php`
 - Exception for rule classes: general ones sit directly in `app/Rules/` with no resource folder. See the Rule Classes guideline.

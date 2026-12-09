@@ -12,4 +12,14 @@
 - `authorize()` returns `true` by default.
 - `rules()` never defines rules inline. It returns the rules from the matching ruleset, for example `resolve(CreatePostRuleset::class)->handle()`. See the Rulesets guideline.
 - A request that only authorises returns an empty array from `rules()` and needs no ruleset.
-- A request class holds only `authorize()` and `rules()`. No getter methods.
+- A request class holds `authorize()` and `rules()`, plus one optional `toData()` when its input maps to a Data class. See the Data Classes guideline (`dtos.md`).
+- `toData()` only returns `XData::fromArray($this->validated())`, with its return type set to that specific Data class. It has no logic of its own. The Data class's `fromArray()` does all the casting.
+- `toData()` is only ever reached with valid data, because a form request validates before the controller method runs.
+- Nothing else is allowed: no getters, no extra validation methods and no other helpers.
+
+```php
+public function toData(): CreateVerseData
+{
+    return CreateVerseData::fromArray($this->validated());
+}
+```
